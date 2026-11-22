@@ -2,6 +2,8 @@
 
 Kho lưu trữ tài liệu, khung code chuẩn và các hàm mẫu xử lý ngôn ngữ tự nhiên (NLP) phục vụ kỳ thi Practical Exam (PE) môn **NLP301**.
 
+> 📅 **Lộ trình ôn tập 4 ngày:** Xem chi tiết tại [ROADMAP.md](file:///C:/Users/ADMIN/_Project/NLP301_exam/ROADMAP.md) (từ String/Data Structures -> Regex 4 trục -> Logic & Edge Cases -> NLTK/spaCy).
+
 ---
 
 ## CHẶNG 1: BỘ KHUNG CODE CHUẨN (CORE TEMPLATES)
