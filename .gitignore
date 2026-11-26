@@ -40,3 +40,7 @@ ENV/
 .pytest_cache/
 .coverage
 htmlcov/
+
+# Raw PE exam images & archives (kept locally only)
+NLP301c_PE/
+NLP301c_PE.zip
