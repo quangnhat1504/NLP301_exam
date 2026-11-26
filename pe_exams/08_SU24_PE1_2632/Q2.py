@@ -1,0 +1,14 @@
+r"""
+Đề SU24 PE1 (nlp301c-su-2024-pe1-2632) - Q2 (2 marks)
+
+Read content from `input_file` (e.g. upper.txt), convert it to lowercase, and write it to `output_file` (e.g. lower.txt).
+"""
+
+
+def convert_to_lowercase(input_file: str, output_file: str) -> None:
+    # TODO: Code của bạn ở đây
+    pass
+
+
+if __name__ == "__main__":
+    import os; base = os.path.dirname(__file__); convert_to_lowercase(os.path.join(base, "upper.txt"), os.path.join(base, "lower.txt"))
