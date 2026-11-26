@@ -28,9 +28,7 @@ KIẾN THỨC CỐT LÕI NGÀY 4:
 """
 
 import re
-from typing import Optional
 from nltk.tokenize import WordPunctTokenizer
-
 # ==============================================================================
 # BÀI 1: TÁCH DẤU CÂU THÀNH TOKEN RIÊNG VỚI NLTK (Nhóm 6A - Đề SU23 Q2)
 # Yêu cầu:
@@ -58,8 +56,13 @@ def tokenize_wordpunct(text: str) -> list[str]:
 #          -> ['a', 'is', 'on']
 # ==============================================================================
 def short_words_by_freqdist(text: str) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
+    from nltk import FreqDist
+    patterns = r'\b\w+\b'
+    words = re.findall(patterns, text)
+    
+
+    short_words = [w for w in words if len(w) < 4]
+    return [w for w,_ in FreqDist(short_words).most_common()]
 
 
 # ==============================================================================
@@ -74,8 +77,10 @@ def short_words_by_freqdist(text: str) -> list[str]:
 # - Lưu ý: Nếu máy chưa cài `spacy` / `en_core_web_sm`, test runner sẽ tự đánh dấu [SKIP].
 # ==============================================================================
 def extract_nouns_spacy(text: str, model: str = "en_core_web_sm") -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
+    import spacy
+    nlp = spacy.load(model)
+    doc = nlp(text)
+    return [token.text for token in doc if token.pos_ in ("NOUN", "PROPN")]
 
 
 # ==============================================================================
@@ -95,8 +100,21 @@ def extract_nouns_spacy(text: str, model: str = "en_core_web_sm") -> list[str]:
 #     + "array":      l=5, v=2 -> word_vowels[5][2] == {'array'}
 # ==============================================================================
 def group_word_vowels(words: list[str]) -> list[list[set[str]]]:
-    # TODO: Code của bạn ở đây
-    pass
+    if not words:
+        return []
+    vowels = set("aeiou")
+    items = []
+    max_l, max_v = 0, 0
+    for w in words:
+        l = len(w)
+        v = sum(1 for ch in w.lower() if ch in vowels)
+        max_l = max(max_l, l)
+        max_v = max(max_v, v)
+        items.append((l, v, w))
+    word_vowels = [[set() for _ in range(max_v + 1)] for _ in range(max_l + 1)]
+    for l, v, w in items:
+        word_vowels[l][v].add(w)
+    return word_vowels
 
 
 # ==============================================================================
@@ -110,8 +128,7 @@ def group_word_vowels(words: list[str]) -> list[list[set[str]]]:
 #          -> ['a', 'vocabulary']
 # ==============================================================================
 def shared_vocabulary(text_words: list[str], vocab_words: list[str]) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
+    return sorted(set(text_words) & set(vocab_words))
 
 
 # ==============================================================================
@@ -126,8 +143,12 @@ def shared_vocabulary(text_words: list[str], vocab_words: list[str]) -> list[str
 # - Ví dụ: word = "nlp", text = "NLP is fun and nlp rocks!" -> 2 / 6 * 100 -> 33.33
 # ==============================================================================
 def word_percentage(word: str, text: str) -> float:
-    # TODO: Code của bạn ở đây
-    pass
+    words = re.findall(r'\b\w+\b', text.lower())
+    if not words:
+        return 0.0
+    return round(words.count(word.lower()) / len(words) * 100, 2)
+    
+    
 
 
 # ==============================================================================
@@ -142,8 +163,11 @@ def word_percentage(word: str, text: str) -> float:
 #          -> ['simple', 'nlp', 'test']
 # ==============================================================================
 def remove_stopwords_nltk(text: str) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
+    from nltk.corpus import stopwords
+    stop_set = set(stopwords.words('english'))
+    patterns = r'\b[a-z]+\b'
+    words = re.findall(patterns, text.lower())
+    return [w for w in words if w not in stop_set]
 
 
 # ==============================================================================
@@ -161,9 +185,18 @@ def remove_stopwords_nltk(text: str) -> list[str]:
 #          -> ['Room is ready!', 'Call now.']
 # ==============================================================================
 def mini_pe_pipeline(paragraph: str) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
-
+    sentences = [s.strip() for s in re.findall(r'[^.!?]+[.!?]?', paragraph) if s.strip()]
+    seen = set()
+    result = []
+    for s in sentences:
+        key = s.lower()
+        if key not in seen:
+            seen.add(key)
+            cleaned = re.sub(r'\s+', ' ', re.sub(r'\d+', '', s)).strip()
+            if cleaned:
+                result.append(cleaned)
+    return result
+    
 
 # ==============================================================================
 # KHU VỰC TEST RUNNER (GIÁM THỊ CHẤM ĐIỂM)
@@ -223,7 +256,9 @@ if __name__ == "__main__":
     # Test Bài 6: word_percentage
     try:
         assert word_percentage("nlp", "NLP is fun and nlp rocks!") == 33.33
+        assert word_percentage("NLP", "NLP is fun and nlp rocks!") == 33.33
         assert word_percentage("python", "") == 0.0
+        assert word_percentage("python", "   !!!  ") == 0.0
         print("[PASS] Bài 6: word_percentage")
     except Exception as e:
         print("[FAIL] Bài 6: word_percentage ->", e)
@@ -240,6 +275,7 @@ if __name__ == "__main__":
     try:
         p8 = "Room 101 is ready!   Room 101 is ready! Call 911 now."
         assert mini_pe_pipeline(p8) == ['Room is ready!', 'Call now.']
+        assert mini_pe_pipeline("Room101 is ready! room101 is ready! Error404.") == ['Room is ready!', 'Error.']
         assert mini_pe_pipeline("   ") == []
         print("[PASS] Bài 8: mini_pe_pipeline")
     except Exception as e:

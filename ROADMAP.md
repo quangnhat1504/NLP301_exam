@@ -33,11 +33,11 @@
 ---
 
 ## Ngày 4: NLTK/spaCy & Rà soát
-- [ ] Thiết lập & kiểm tra môi trường phòng thi cục bộ: `nltk` (collection `book`, `punkt`, `stopwords`) và `spacy` (`en_core_web_sm`)
+- [x] Thiết lập & kiểm tra môi trường phòng thi cục bộ: `nltk` (collection `book`, `punkt`, `stopwords`) và `spacy` (`en_core_web_sm`)
   - *Lưu ý:* Chạy thử import và load model để chắc chắn không lỗi thiếu dữ liệu
-- [ ] Nắm API cốt lõi: `WordPunctTokenizer`, `FreqDist` (`most_common`), `spacy` Doc & lọc `token.pos_` (`NOUN`, `PROPN`)
+- [x] Nắm API cốt lõi: `WordPunctTokenizer`, `FreqDist` (`most_common`), `spacy` Doc & lọc `token.pos_` (`NOUN`, `PROPN`)
   - *Lưu ý:* Hiểu sự khác biệt giữa tách từ bằng Regex thuần và `WordPunctTokenizer`
-- [ ] Thực hành 4 bài thư viện & cấu trúc nâng cao: tách dấu câu NLTK, lọc từ ngắn với `FreqDist`, trích danh từ `spaCy`, mảng 2 chiều `word_vowels[l][v]`
+- [x] Thực hành 4 bài thư viện & cấu trúc nâng cao: tách dấu câu NLTK, lọc từ ngắn với `FreqDist`, trích danh từ `spaCy`, mảng 2 chiều `word_vowels[l][v]`
   - *Lưu ý:* Hoàn thành bài tập phòng thủ cho dạng đề SU23/SP24
-- [ ] Tổng kết không mở tài liệu: tự vẽ lại Pipeline 4 bước và viết nhanh 1 bài đại diện cho mỗi nhóm dạng bài
+- [x] Tổng kết không mở tài liệu: tự vẽ lại Pipeline 4 bước và viết nhanh 1 bài đại diện cho mỗi nhóm dạng bài
   - *Lưu ý:* Đánh dấu những lỗi sai lặp lại để ưu tiên sửa trước khi sang giai đoạn giải đề PE
