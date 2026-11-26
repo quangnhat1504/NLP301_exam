@@ -1,33 +1,33 @@
 # Lộ trình 4 ngày Master Foundation NLP301c
 
 ## Ngày 1: String & Cấu trúc dữ liệu
-- [ ] Phân biệt hành vi hàm chuỗi: `.split()` vs `.split(' ')`, `.strip()`, `.capitalize()`, ASCII sort với `key=str.lower`
+- [x] Phân biệt hành vi hàm chuỗi: `.split()` vs `.split(' ')`, `.strip()`, `.capitalize()`, ASCII sort với `key=str.lower`
   - *Lưu ý:* Nắm rõ lỗi sinh chuỗi rỗng và lỗi thứ tự chữ hoa đứng trước chữ thường
-- [ ] Nắm nguyên tắc thời điểm làm sạch: "tách trước, lọc sau" vs "làm sạch trước, tách sau"
+- [x] Nắm nguyên tắc thời điểm làm sạch: "tách trước, lọc sau" vs "làm sạch trước, tách sau"
   - *Lưu ý:* So sánh case `item#4` (phải loại) và case `great!` (bỏ dấu câu giữ từ)
-- [ ] Ôn 6 cấu trúc dữ liệu cốt lõi: `set`, `dict.fromkeys`, `Counter`, list-stack (`res[-1]`), `zip` sliding window, multi-key `sorted`
+- [x] Ôn 6 cấu trúc dữ liệu cốt lõi: `set`, `dict.fromkeys`, `Counter`, list-stack (`res[-1]`), `zip` sliding window, multi-key `sorted`
   - *Lưu ý:* Ghi nhớ từ khóa đề bài tương ứng với từng cấu trúc
-- [ ] Thực hành code không nhìn mẫu 5 hàm: chuẩn hóa khoảng trắng/sentence case, xóa lặp liên tiếp (ký tự & từ), Word Freq/TF, Jaccard, Bigrams đa tiêu chí
+- [x] Thực hành code không nhìn mẫu 5 hàm: chuẩn hóa khoảng trắng/sentence case, xóa lặp liên tiếp (ký tự & từ), Word Freq/TF, Jaccard, Bigrams đa tiêu chí
   - *Lưu ý:* Đóng gói chuẩn dạng `def func(...) -> ...` và tự chạy thử
 
 ---
 
 ## Ngày 2: Lắp ghép Regex từ 4 trục
-- [ ] Học 4 trục Regex: Character Class (`\d`, `\w`, `\s`, `[^...]`), Quantifier (`?`, `*`, `+`, `{m,n}`), Boundary (`^`, `$`, `\b`), Group (`(...)` vs `(?:...)`)
+- [x] Học 4 trục Regex: Character Class (`\d`, `\w`, `\s`, `[^...]`), Quantifier (`?`, `*`, `+`, `{m,n}`), Boundary (`^`, `$`, `\b`), Group (`(...)` vs `(?:...)`)
   - *Lưu ý:* Hiểu rõ vì sao `re.findall()` trả về khác nhau giữa `(...)` và `(?:...)`
-- [ ] Phân biệt 4 hàm module `re`: `re.findall`, `re.search`, `re.sub`, `re.split` cùng `re.escape` và `re.IGNORECASE`
+- [x] Phân biệt 4 hàm module `re`: `re.findall`, `re.search`, `re.sub`, `re.split` cùng `re.escape` và `re.IGNORECASE`
   - *Lưu ý:* Chú ý cách truyền biến query động vào `\b{re.escape(q)}\b`
-- [ ] Thực hành tự lắp ghép 6 pattern: Email, `@username` (bỏ `@`, giữ thứ tự), `$tag` chỉ chữ cái, Title Case, Job Title từ 2 từ trở lên, tách câu giữ dấu `.!?`
+- [x] Thực hành tự lắp ghép 6 pattern: Email, `@username` (bỏ `@`, giữ thứ tự), `$tag` chỉ chữ cái, Title Case, Job Title từ 2 từ trở lên, tách câu giữ dấu `.!?`
   - *Lưu ý:* Giải thích lại được từng ký hiệu trong pattern mình tự viết
 
 ---
 
 ## Ngày 3: Logic & Tư duy Edge Cases
-- [ ] Nắm 4 khuôn mẫu kiểm tra Logic (`True`/`False`): ngưỡng lặp, so sánh `Counter`, độ duy nhất bằng `set`, validate miền giá trị số
+- [x] Nắm 4 khuôn mẫu kiểm tra Logic (`True`/`False`): ngưỡng lặp, so sánh `Counter`, độ duy nhất bằng `set`, validate miền giá trị số
   - *Lưu ý:* Áp dụng cho Spam, Same word usage, Isogram, Repeated question, IPv4
-- [ ] Thực hành code 5 bài Logic & Truy vấn: Spam detector, Repeated question, Isogram, IPv4 validator, Search sentence & Prefix match
+- [x] Thực hành code 5 bài Logic & Truy vấn: Spam detector, Repeated question, Isogram, IPv4 validator, Search sentence & Prefix match
   - *Lưu ý:* Kết hợp chuẩn hóa + Regex + cấu trúc dữ liệu của Ngày 1 và Ngày 2
-- [ ] Rèn kỹ năng tự viết test biên: tạo tối thiểu 3 edge cases cho mỗi hàm ở trên
+- [x] Rèn kỹ năng tự viết test biên: tạo tối thiểu 3 edge cases cho mỗi hàm ở trên
   - *Lưu ý:* Chuỗi rỗng, toàn dấu cách, 1 từ duy nhất, dấu câu dính từ, viết hoa toàn bộ
 
 ---

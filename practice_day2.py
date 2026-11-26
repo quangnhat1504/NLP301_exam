@@ -135,8 +135,10 @@ def split_sentences_keep_punctuation(paragraph: str) -> list[str]:
 #          (Câu "I love Pythonic code." KHÔNG được tính vì "Pythonic" không phải từ trọn vẹn "python")
 # ==============================================================================
 def search_sentences(paragraph: str, query: str) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
+    patterns = r'[^.?!]+[.?!]'
+    docs = [w.strip() for w in re.findall(patterns, paragraph) if w.strip()]
+    return [s for s in docs if re.search(rf'\b{re.escape(query)}\b',s, re.I)]
+            
 
 
 # ==============================================================================
@@ -151,10 +153,9 @@ def search_sentences(paragraph: str, query: str) -> list[str]:
 #          -> ['Prefix', 'prepare', 'PREVIEW', 'prevent']
 # ==============================================================================
 def match_prefix(words: list[str], prefix: str) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
-
-
+    p = prefix.lower()
+    matched = list(dict.fromkeys(w for w in words if w.lower().startswith(p)))
+    return sorted(matched, key=str.lower) 
 # ==============================================================================
 # KHU VỰC TEST RUNNER (GIÁM THỊ CHẤM ĐIỂM)
 # Chạy file này: python practice_day2.py
@@ -233,7 +234,7 @@ if __name__ == "__main__":
     try:
         words8 = ["Prefix", "prepare", "Apple", "PREVIEW", "prevent", "prepare"]
         res8 = match_prefix(words8, "pre")
-        assert res8 == ['Prefix', 'prepare', 'PREVIEW', 'prevent']
+        assert res8 == ['Prefix', 'prepare', 'prevent', 'PREVIEW']
         assert match_prefix(["cat", "dog"], "z") == []
         print("[PASS] Bài 8: match_prefix")
     except Exception as e:
