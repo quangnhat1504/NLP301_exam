@@ -19,6 +19,8 @@ try:
     mod = load_mod('Q1')
     jaccard_similarity = getattr(mod, 'jaccard_similarity')
     assert jaccard_similarity("I love natural language processing", "I love language models") == 0.5
+    assert jaccard_similarity("Apple orange", "orange banana") == 0.33
+    assert jaccard_similarity("   !!!", "???") == 0.0
     assert jaccard_similarity("", "") == 0.0
     score += 2
     print('[PASS] Q1 (+2 marks): jaccard_similarity')
@@ -52,6 +54,7 @@ try:
     mod = load_mod('Q4')
     match_prefix = getattr(mod, 'match_prefix')
     assert match_prefix(["apple", "Application", "apply", "banana", "apple"], "app") == ["apple", "Application", "apply"]
+    assert match_prefix(["apply", "Application", "apple"], "app") == ["apple", "Application", "apply"]
     assert match_prefix(["cat", "dog"], "z") == []
     score += 3
     print('[PASS] Q4 (+3 marks): match_prefix')

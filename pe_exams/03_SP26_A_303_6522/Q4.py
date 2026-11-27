@@ -12,8 +12,12 @@ Example:
 
 
 def extract_keywords(sentence: str) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
+    import re
+    if not sentence: 
+      return []
+    remove_word = ['the', 'is', 'and', 'in', 'on', 'at', 'to', 'a', 'an']
+    words = re.sub(r'[.?!,]','', sentence.lower()).split()
+    return [w for w in words if w not in remove_word]
 
 
 if __name__ == "__main__":

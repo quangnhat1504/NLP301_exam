@@ -9,8 +9,8 @@ Example:
 
 
 def normalize_sentence_case(text: str) -> str:
-    # TODO: Code của bạn ở đây
-    pass
+    words = text.split()
+    return " ".join(words).capitalize()
 
 
 if __name__ == "__main__":

@@ -9,9 +9,17 @@ Example:
 
 
 def term_frequency(text: str) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
-
+    import re
+    from collections import Counter 
+    if not text: 
+      return []
+    pattern = r'\b\w+\b'
+    text_clean = re.findall (pattern,text.lower())
+    dic = Counter (text_clean)
+    res = []
+    for k,v in sorted(dic.items()): 
+      res.append(f"{k}: {float(v/len(text_clean)):.2f}")
+    return res
 
 if __name__ == "__main__":
     for item in term_frequency("Apple banana apple orange apple") or []: print(item)

@@ -40,6 +40,7 @@ try:
     is_spam = getattr(mod, 'is_spam')
     assert is_spam("Buy now buy now buy now buy now amazing deal") is True
     assert is_spam("I love learning natural language processing") is False
+    assert is_spam("") is False
     score += 3
     print('[PASS] Q3 (+3 marks): is_spam')
 except Exception as e:

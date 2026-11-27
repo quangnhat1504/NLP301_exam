@@ -12,8 +12,13 @@ Example:
 
 
 def count_word_frequency(text: str) -> dict[str, int]:
-    # TODO: Code của bạn ở đây
-    pass
+    import re
+    from collections import Counter
+    if not text: 
+      return {}
+    pattern = r'\b\w+\b'
+    words = re.findall(pattern, text.lower())
+    return dict(sorted(Counter(words).items()))
 
 
 if __name__ == "__main__":

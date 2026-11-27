@@ -9,9 +9,8 @@ Example:
 
 
 def count_unique_bigrams(text: str) -> int:
-    # TODO: Code của bạn ở đây
-    pass
-
+    words = text.lower().split()
+    return len(set(zip(words[:], words[1:])))
 
 if __name__ == "__main__":
     print(count_unique_bigrams("smart phone with smart features and smart design"))

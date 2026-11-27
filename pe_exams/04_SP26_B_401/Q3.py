@@ -10,9 +10,10 @@ Example:
 
 
 def extract_forum_tags(text: str) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
-
+  import re 
+  pattern = r'\$[a-zA-Z]+\b'
+  words = re.findall(pattern, text)
+  return words if words else []
 
 if __name__ == "__main__":
     print(extract_forum_tags("Discussing $AI and $MachineLearning in $2025 trends and $DataScience!"))

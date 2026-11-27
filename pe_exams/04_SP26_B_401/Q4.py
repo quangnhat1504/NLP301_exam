@@ -10,9 +10,12 @@ Example:
 
 
 def are_identical_word_usage(s1: str, s2: str) -> bool:
-    # TODO: Code của bạn ở đây
-    pass
-
+    import re
+    from collections import Counter
+    pattern = r'\b\w+\b'
+    s1_clean = re.findall(pattern, s1.lower())
+    s2_clean = re.findall(pattern, s2.lower())
+    return Counter(s1_clean) == Counter(s2_clean)
 
 if __name__ == "__main__":
     print(are_identical_word_usage("AI will change the world", "the world will change AI"))

@@ -9,9 +9,14 @@ Example:
 
 
 def word_length_counts(text: str) -> dict[int, int]:
-    # TODO: Code của bạn ở đây
-    pass
+    import re
+    from collections import Counter 
+    patterns  = r'\b[a-zA-Z]+\b'
+    words = re.findall(patterns,text.lower())
+    dic = {}
+    for w in words: 
+      dic[len(w)] = dic.get(len(w), 0) + 1
 
-
+    return dict(sorted(dic.items()))
 if __name__ == "__main__":
     print(word_length_counts("AI makes language processing easier"))

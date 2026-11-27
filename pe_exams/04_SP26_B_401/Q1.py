@@ -11,9 +11,10 @@ Example:
 
 
 def clean_system_log(text: str) -> str:
-    # TODO: Code của bạn ở đây
-    pass
-
-
+  import re 
+  pattern = r'[^\d]+'
+  remove_digit = re.findall(pattern, text)
+  clean_text = re.sub(r'\s+', " ", " ".join(remove_digit))
+  return clean_text.strip()
 if __name__ == "__main__":
     print(repr(clean_system_log("Error404 occurred at 10:45 on server123")))

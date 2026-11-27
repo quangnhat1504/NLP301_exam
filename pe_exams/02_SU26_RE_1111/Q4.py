@@ -8,10 +8,12 @@ Example:
   Output: ['apple', 'Application', 'apply']
 """
 
-
+from collections import Counter
 def match_prefix(words: list[str], prefix: str) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
+    import re 
+    p = prefix.lower()
+    matched = dict.fromkeys(w for w in words if w.lower().startswith(p))
+    return sorted(matched, key = str.lower)
 
 
 if __name__ == "__main__":

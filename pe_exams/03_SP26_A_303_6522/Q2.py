@@ -11,8 +11,11 @@ Example:
 
 
 def extract_usernames(text: str) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
+    import re
+    if not text: 
+      return []
+    pattern = r'@([a-zA-Z0-9]+)\b'
+    return list(dict.fromkeys(re.findall(pattern,text)))
 
 
 if __name__ == "__main__":

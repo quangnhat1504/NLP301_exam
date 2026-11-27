@@ -10,8 +10,16 @@ Example:
 
 
 def jaccard_similarity(s1: str, s2: str) -> float:
-    # TODO: Code của bạn ở đây
-    pass
+    import re
+    if not s1 or not s2: 
+      return 0
+    pattern = r'\b\w+\b'
+  
+    s1_clean = re.findall(pattern, s1.lower())
+    s2_clean = re.findall(pattern, s2.lower())
+    union = set(s1_clean) | set(s2_clean) 
+    
+    return round(len(set(s1_clean) & set(s2_clean)) /len(union), 2) if union else 0
 
 
 if __name__ == "__main__":

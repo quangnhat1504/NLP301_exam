@@ -9,9 +9,10 @@ Example:
 
 
 def is_valid_ipv4(text: str) -> bool:
-    # TODO: Code của bạn ở đây
-    pass
+    parts = text.strip().split('.')
+    return len(parts) == 4 and all(p.isascii()and p.isdigit() and 0 <= int(p) <= 255  for p in parts)
+      
 
 
 if __name__ == "__main__":
-    print(is_valid_ipv4("192.168.1.25"))
+    print(is_valid_ipv4("192.168.1.225"))

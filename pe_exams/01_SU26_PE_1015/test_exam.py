@@ -19,7 +19,7 @@ try:
     mod = load_mod('Q1')
     normalize_sentence_case = getattr(mod, 'normalize_sentence_case')
     assert normalize_sentence_case("   nATURAL     LANGUAGE     PROCESSING is FUN.") == "Natural language processing is fun."
-    assert normalize_sentence_case("   hello   world  ") == "Hello world"
+    assert normalize_sentence_case("   hello,   world!  ") == "Hello, world!"
     assert normalize_sentence_case("   ") == ""
     score += 2
     print('[PASS] Q1 (+2 marks): normalize_sentence_case')
@@ -32,6 +32,7 @@ try:
     remove_consecutive_words = getattr(mod, 'remove_consecutive_words')
     assert remove_consecutive_words("This this is is a simple simple simple test") == "This is a simple test"
     assert remove_consecutive_words("Hello hello world") == "Hello world"
+    assert remove_consecutive_words("I love NLP and I love AI") == "I love NLP and I love AI"
     score += 2
     print('[PASS] Q2 (+2 marks): remove_consecutive_words')
 except Exception as e:
@@ -41,7 +42,8 @@ except Exception as e:
 try:
     mod = load_mod('Q3')
     word_length_counts = getattr(mod, 'word_length_counts')
-    assert word_length_counts("AI makes language processing easier") == {2: 1, 4: 1, 5: 1, 8: 1, 10: 1}
+    # Lưu ý: Ảnh đề gốc in nhầm 4: 1 cho từ "easier", thực tế "easier" dài 6 ký tự
+    assert word_length_counts("AI makes language processing easier") == {2: 1, 5: 1, 6: 1, 8: 1, 10: 1}
     assert word_length_counts("I see dogs!") == {1: 1, 3: 1, 4: 1}
     score += 3
     print('[PASS] Q3 (+3 marks): word_length_counts')
@@ -53,9 +55,11 @@ try:
     mod = load_mod('Q4')
     is_valid_ipv4 = getattr(mod, 'is_valid_ipv4')
     assert is_valid_ipv4("192.168.1.25") is True
+    assert is_valid_ipv4("250.0.0.1") is True
     assert is_valid_ipv4("256.0.0.1") is False
     assert is_valid_ipv4("192.168.1") is False
     assert is_valid_ipv4("192.168.1.a") is False
+    assert is_valid_ipv4("192.168.1.-5") is False
     score += 3
     print('[PASS] Q4 (+3 marks): is_valid_ipv4')
 except Exception as e:

@@ -10,9 +10,14 @@ Example:
 
 
 def is_spam(tweet: str) -> bool:
-    # TODO: Code của bạn ở đây
-    pass
-
+    from collections import Counter 
+    import re
+    if not tweet: 
+      return False
+    pattern = r'\b\w+\b'
+  
+    words = re.findall(pattern, tweet.lower())
+    return any(c>3 for c in Counter(words).values())
 
 if __name__ == "__main__":
     print(is_spam("Buy now buy now buy now buy now amazing deal"))
