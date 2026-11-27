@@ -70,7 +70,7 @@ Write a program that counts how many words have each length. Ignore punctuation 
 * **Desired Output:** A list *(ghi chú: đề ghi chữ `A list` nhưng Output mẫu là dictionary)*
 * **Example:**
   * **Input:** `"AI makes language processing easier"`
-  * **Output:** `{2: 1, 4: 1, 5: 1, 8: 1, 10: 1}`
+  * **Output:** `{2: 1, 4: 1, 5: 1, 8: 1, 10: 1}` *(Lưu ý typo của đề gốc: `"easier"` có 6 ký tự nên kết quả đúng toán học phải là `{2: 1, 5: 1, 6: 1, 8: 1, 10: 1}`)*
 
 #### Question 4: (3 marks)
 Write a program that determines whether a string is a valid IPv4 address. Every address must contain exactly four integer parts, each between 0 and 255.
