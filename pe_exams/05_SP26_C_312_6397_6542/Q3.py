@@ -9,8 +9,13 @@ Example:
 
 
 def extract_capitalized_words(headline: str) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
+    import re
+    if not headline: 
+      return []
+    pattern = r'\b[A-Z][a-z]+\b'
+    words= re.findall(pattern, headline)
+    return words
+    
 
 
 if __name__ == "__main__":

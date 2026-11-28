@@ -10,8 +10,13 @@ Example:
 
 
 def extract_positive_words(review: str) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
+    pos_word = set(['good', 'great', 'excellent', 'amazing', 'fantastic'])
+    import re 
+    pattern = r'\b[a-zA-Z]+\b'
+    if not review: 
+      return []
+    split_word = re.findall(pattern, review.lower())
+    return list(dict.fromkeys([w for w in split_word if w in pos_word]))
 
 
 if __name__ == "__main__":

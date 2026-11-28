@@ -9,8 +9,13 @@ Example:
 
 
 def has_repeated_questions(text: str) -> bool:
-    # TODO: Code của bạn ở đây
-    pass
+    import re
+    if not text: 
+      return False
+    pattern = r'[^.?!]+\?'
+    questions = re.findall(pattern, text)
+    normalize = [re.sub(r'\s+', " ", q.strip().lower()) for q in questions]
+    return len(normalize) != len(set(normalize))
 
 
 if __name__ == "__main__":

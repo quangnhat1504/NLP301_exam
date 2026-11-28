@@ -9,9 +9,11 @@ Example:
 
 
 def extract_emails(text: str) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
-
+    import re 
+    if not text: 
+      return []
+    email = r'\b[a-zA-Z0-9._%+-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+\b'
+    return re.findall(email, text)
 
 if __name__ == "__main__":
     print(extract_emails("Please contact us at support@fpt.com or admin@khoahoc.org for assistance."))
