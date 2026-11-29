@@ -9,9 +9,10 @@ Example:
 
 
 def extract_job_titles(text: str) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
-
+    import re
+    if not text:
+        return []
+    return re.findall(r'\b[A-Z][a-zA-Z]+(?: +[A-Z][a-zA-Z]+)+\b', text)
 
 if __name__ == "__main__":
     print(extract_job_titles("We are hiring Data Scientist and Software Engineer. Join our team as a Junior Developer!"))

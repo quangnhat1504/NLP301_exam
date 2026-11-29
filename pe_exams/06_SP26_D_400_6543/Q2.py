@@ -9,8 +9,10 @@ Example:
 
 
 def remove_consecutive_chars(text: str) -> str:
-    # TODO: Code của bạn ở đây
-    pass
+    import re
+    if not text:
+        return ""
+    return re.sub(r'(.)\1+', r'\1', text, flags=re.DOTALL)
 
 
 if __name__ == "__main__":

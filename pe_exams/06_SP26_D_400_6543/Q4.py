@@ -10,9 +10,15 @@ Example:
 
 
 def longest_word_per_sentence(paragraph: str) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
-
+    import re
+    if not paragraph:
+        return []
+    res = []
+    for sentence in re.split(r'[.?!]+', paragraph):
+        words = re.findall(r'\b\w+\b', sentence)
+        if words:
+            res.append(max(words, key=len))
+    return res
 
 if __name__ == "__main__":
     print(longest_word_per_sentence("AI is transforming industries. NLP is very powerful!"))

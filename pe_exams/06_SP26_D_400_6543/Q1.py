@@ -9,9 +9,10 @@ Example:
 
 
 def count_lowercase_words(text: str) -> int:
-    # TODO: Code của bạn ở đây
-    pass
-
+    import re
+    if not text:
+        return 0
+    return len(re.findall(r'\b[a-z]+\b', text))
 
 if __name__ == "__main__":
     print(count_lowercase_words("This product is amazing and works Perfectly."))
