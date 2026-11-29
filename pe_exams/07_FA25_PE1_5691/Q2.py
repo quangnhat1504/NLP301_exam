@@ -9,8 +9,11 @@ Example:
 
 
 def extract_long_words(text: str) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
+    import re
+    if not text:
+        return []
+    words = re.findall(r'\b\w+\b', text.lower())
+    return list(dict.fromkeys(w for w in words if len(w) > 5))
 
 
 if __name__ == "__main__":

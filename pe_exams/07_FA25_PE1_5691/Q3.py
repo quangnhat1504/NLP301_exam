@@ -9,8 +9,9 @@ Example:
 
 
 def extract_alnum_with_digit(text: str) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
+    if not text:
+        return []
+    return [w for w in text.split() if w.isalnum() and any(c.isdigit() for c in w)]
 
 
 if __name__ == "__main__":

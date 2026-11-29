@@ -9,9 +9,10 @@ Example:
 
 
 def is_isogram(sentence: str) -> bool:
-    # TODO: Code của bạn ở đây
-    pass
+    import re
+    letters = re.findall(r'[a-z]', sentence.lower())
+    return len(letters) == len(set(letters))
 
 
 if __name__ == "__main__":
-    print(is_isogram("learning"), is_isogram("lamp"))
+    print(is_isogram("Six-year-old"), is_isogram("lamp"))
