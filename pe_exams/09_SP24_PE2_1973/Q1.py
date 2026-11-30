@@ -10,8 +10,28 @@ Example:
 
 
 def convert_nationalities(adjectives: list[str]) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
+    if not adjectives:
+        return []
+    countries = {
+        "Argentinian": "Argentina",
+        "Australian": "Australia",
+        "Canadian": "Canada",
+        "American": "United States",
+        "British": "United Kingdom",
+        "Chinese": "China",
+        "French": "France",
+        "German": "Germany",
+        "Indian": "India",
+        "Italian": "Italy",
+        "Japanese": "Japan",
+        "Korean": "Korea",
+        "Russian": "Russia",
+        "Spanish": "Spain",
+        "Vietnamese": "Vietnam",
+        "Brazilian": "Brazil",
+        "Mexican": "Mexico",
+    }
+    return [countries.get(adj.strip(), adj.strip()) for adj in adjectives]
 
 
 if __name__ == "__main__":

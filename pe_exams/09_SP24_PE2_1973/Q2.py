@@ -9,8 +9,13 @@ Example:
 
 
 def extract_nouns(text: str) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
+    import spacy
+    if not text:
+        return []
+    nlp = spacy.load("en_core_web_sm")
+    doc = nlp(text)
+    return [token.text for token in doc if token.pos_ in ("NOUN", "PROPN")]
+
 
 
 if __name__ == "__main__":

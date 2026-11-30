@@ -10,8 +10,11 @@ Example:
 
 
 def common_words(text: list[str] | str, vocab: list[str] | str) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
+    if not text or not vocab:
+        return []
+    t_words = text.split() if isinstance(text, str) else text
+    v_words = vocab.split() if isinstance(vocab, str) else vocab
+    return sorted(set(t_words) & set(v_words))
 
 
 if __name__ == "__main__":
