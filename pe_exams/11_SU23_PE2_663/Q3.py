@@ -9,8 +9,13 @@ Example:
 
 
 def short_words_freqdist(text: str) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
+    import re
+    from nltk import FreqDist
+    if not text:
+        return []
+    short_words = [w for w in re.findall(r'\b[a-zA-Z]+\b', text) if len(w) < 4]
+    fdist = FreqDist(short_words)
+    return [w for w, _ in fdist.most_common()]
 
 
 if __name__ == "__main__":

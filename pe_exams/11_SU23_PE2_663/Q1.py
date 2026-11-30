@@ -7,8 +7,13 @@ Example: word="the", text="the cat and the dog" -> 40.0
 
 
 def percent(word: str, text: str) -> float:
-    # TODO: Code của bạn ở đây
-    pass
+    import re
+    if not text or not word:
+        return 0.0
+    words = re.findall(r'\b\w+\b', text.lower())
+    if not words:
+        return 0.0
+    return round(words.count(word.lower()) * 100 / len(words), 2)
 
 
 if __name__ == "__main__":

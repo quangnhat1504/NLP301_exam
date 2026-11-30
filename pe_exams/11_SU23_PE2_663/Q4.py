@@ -9,8 +9,32 @@ Example:
 
 
 def pair_pronouns_objects(text: str) -> list[tuple[str, str]]:
-    # TODO: Code của bạn ở đây
-    pass
+    import spacy
+    if not text or not text.strip():
+        return []
+    nlp = spacy.load("en_core_web_sm")
+    doc = nlp(text)
+    noun_chunks = [nc for nc in doc.noun_chunks if nc.root.pos_ in ("NOUN", "PROPN")]
+    pronouns = [
+        t for t in doc
+        if t.pos_ == "PRON" and t.morph.get("Person") == ["3"] and t.morph.get("Poss") != ["Yes"]
+    ]
+    used = set()
+    pairs = []
+    for pron in pronouns:
+        p_num = pron.morph.get("Number")
+        candidates = [
+            nc for nc in noun_chunks
+            if nc.end <= pron.i and nc not in used
+            and (not p_num or not nc.root.morph.get("Number") or nc.root.morph.get("Number") == p_num)
+        ]
+        match = next((nc for nc in candidates if nc.root.dep_ == pron.dep_), None)
+        if match is None and candidates:
+            match = candidates[-1]
+        if match is not None:
+            used.add(match)
+            pairs.append((match.text, pron.text))
+    return pairs
 
 
 if __name__ == "__main__":

@@ -9,8 +9,10 @@ Example:
 
 
 def split_punctuation(text: str) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
+    from nltk.tokenize import WordPunctTokenizer
+    if not text:
+        return []
+    return WordPunctTokenizer().tokenize(text)
 
 
 if __name__ == "__main__":
