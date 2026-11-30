@@ -12,12 +12,24 @@ Example:
 
 
 def extract_keywords(sentence: str) -> list[str]:
-    import re
-    if not sentence: 
-      return []
-    remove_word = ['the', 'is', 'and', 'in', 'on', 'at', 'to', 'a', 'an']
-    words = re.sub(r'[.?!,]','', sentence.lower()).split()
-    return [w for w in words if w not in remove_word]
+    # Convert to lowercase
+    sentence = sentence.lower()
+    
+    # Remove punctuation (.,!?)
+    punctuation = ".,!?"
+    for p in punctuation:
+        sentence = sentence.replace(p, "")
+    
+    # Split into words
+    words = sentence.split()
+    
+    # Define stopwords to remove
+    stopwords = {'the', 'is', 'and', 'in', 'on', 'at', 'to', 'a', 'an'}
+    
+    # Filter out stopwords while maintaining order
+    keywords = [word for word in words if word not in stopwords]
+    
+    return keywords
 
 
 if __name__ == "__main__":

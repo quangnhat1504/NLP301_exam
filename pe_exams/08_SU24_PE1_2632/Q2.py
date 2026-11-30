@@ -6,8 +6,13 @@ Read content from `input_file` (e.g. upper.txt), convert it to lowercase, and wr
 
 
 def convert_to_lowercase(input_file: str, output_file: str) -> None:
-    # TODO: Code của bạn ở đây
-    pass
+    with open(input_file, 'r', encoding='utf-8') as f:
+        content = f.read()
+    
+    lowercase_content = content.lower()
+    
+    with open(output_file, 'w', encoding='utf-8') as f:
+        f.write(lowercase_content)
 
 
 if __name__ == "__main__":

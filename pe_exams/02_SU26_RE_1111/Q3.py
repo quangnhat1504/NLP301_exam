@@ -1,25 +1,32 @@
-r"""
-Đề SU26 RE (nlp301c-su26-pe-re-1111) - Q3 (3 marks)
-
-Write a program to split a paragraph into sentences using period, question mark, or exclamation mark. Return all sentences containing a query word as a complete word, case-insensitively.
-Example:
-  Paragraph: "Python is popular. NLP uses Python! Is Java useful?"
-  Query: "python"
-  Output: ['Python is popular.', 'NLP uses Python!']
-"""
-
+import re
 
 def search_sentences(paragraph: str, query: str) -> list[str]:
-    import re
-    if not paragraph or not query: 
-      return []
-    query_clean = rf'\b{re.escape(query)}\b'
-    split_paragraph = re.findall(f'[^.?!]+[.?!]?', paragraph)
-    # res = []
-    # for sentence in split_paragraph: 
-    #   if re.match(query_clean, sentence, re.I):
-    #     res.append(sentence)
-    return [sentence.strip() for sentence in split_paragraph if re.search(query_clean, sentence, re.I)]
+    # Split paragraph into sentences using period, question mark, or exclamation mark
+    # Keep the delimiters to preserve original punctuation
+    sentences = re.split(r'([.!?]+)', paragraph)
+    
+    # Reconstruct sentences properly by pairing text with their ending punctuation
+    reconstructed_sentences = []
+    for i in range(0, len(sentences) - 1, 2):
+        sentence = sentences[i].strip()
+        punctuation = sentences[i + 1]
+        if sentence:
+            reconstructed_sentences.append(sentence + punctuation)
+    
+    # Handle the case where there's a trailing sentence without punctuation
+    if len(sentences) % 2 == 1 and sentences[-1].strip():
+        reconstructed_sentences.append(sentences[-1].strip())
+    
+    # Create a regex pattern to match the query as a complete word (case-insensitive)
+    pattern = r'\b' + re.escape(query.lower()) + r'\b'
+    
+    # Find all sentences containing the query word
+    result = []
+    for sentence in reconstructed_sentences:
+        if re.search(pattern, sentence.lower()):
+            result.append(sentence)
+    
+    return result
 
 if __name__ == "__main__":
     print(search_sentences("Python is popular. NLP uses Python! Is Java useful?", "python"))

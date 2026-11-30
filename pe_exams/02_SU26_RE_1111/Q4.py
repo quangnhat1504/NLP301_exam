@@ -8,12 +8,22 @@ Example:
   Output: ['apple', 'Application', 'apply']
 """
 
-from collections import Counter
+
 def match_prefix(words: list[str], prefix: str) -> list[str]:
-    import re 
-    p = prefix.lower()
-    matched = dict.fromkeys(w for w in words if w.lower().startswith(p))
-    return sorted(matched, key = str.lower)
+    # Convert prefix to lowercase for case-insensitive comparison
+    prefix_lower = prefix.lower()
+    
+    # Use a set to store unique matching words
+    matches = set()
+    
+    # Check each word
+    for word in words:
+        # Compare lowercase version of word with lowercase prefix
+        if word.lower().startswith(prefix_lower):
+            matches.add(word)
+    
+    # Convert back to list and sort alphabetically (case-insensitive)
+    return sorted(list(matches), key=str.lower)
 
 
 if __name__ == "__main__":

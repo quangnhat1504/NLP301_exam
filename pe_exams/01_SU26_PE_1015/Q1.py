@@ -8,9 +8,20 @@ Example:
 """
 
 
+import re
+
 def normalize_sentence_case(text: str) -> str:
-    words = text.split()
-    return " ".join(words).capitalize()
+    # Remove leading and trailing spaces
+    text = text.strip()
+    
+    # Replace multiple spaces with a single space
+    text = re.sub(r'\s+', ' ', text)
+    
+    # Convert to sentence case (first letter uppercase, rest lowercase)
+    if text:
+        text = text[0].upper() + text[1:].lower()
+    
+    return text
 
 
 if __name__ == "__main__":

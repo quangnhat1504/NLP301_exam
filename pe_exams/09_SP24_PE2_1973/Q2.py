@@ -8,9 +8,22 @@ Example:
 """
 
 
+import spacy
+
+# Load the spaCy English model
+nlp = spacy.load("en_core_web_sm")
+
 def extract_nouns(text: str) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
+    # Process the text with spaCy
+    doc = nlp(text)
+    
+    # Extract nouns (NOUN and PROPN) and return as a list
+    nouns = []
+    for token in doc:
+        if token.pos_ == "NOUN" or token.pos_ == "PROPN":
+            nouns.append(token.text)
+    
+    return nouns
 
 
 if __name__ == "__main__":

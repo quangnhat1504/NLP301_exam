@@ -5,11 +5,19 @@ Using spaCy (`en_core_web_sm`), extract named entities from `document` as a list
 Sample: "Apple Inc. is an American multinational technology company. Its headquarters are in Cupertino, California."
 """
 
+import spacy
+
+# Load the spaCy model
+nlp = spacy.load("en_core_web_sm")
 
 def extract_named_entities(document: str) -> list[tuple[str, str]]:
-    # TODO: Code của bạn ở đây
-    pass
-
+    # Process the document with spaCy
+    doc = nlp(document)
+    
+    # Extract named entities as (text, label) tuples
+    entities = [(ent.text, ent.label_) for ent in doc.ents]
+    
+    return entities
 
 if __name__ == "__main__":
     print(extract_named_entities("Apple Inc. is an American multinational technology company. Its headquarters are in Cupertino, California."))

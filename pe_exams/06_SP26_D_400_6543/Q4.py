@@ -1,18 +1,26 @@
-r"""
-Đề SP26 Bộ D (nlp301c-sp26-no2-pe-re-400 / 6543) - Q4 (3 marks)
-
-Process social media captions and return the longest word in each sentence.
-Sentences are separated by '.', '!', '?'; ignore punctuation; if tie -> return the first one.
-Example:
-  Input:  "AI is transforming industries. NLP is very powerful!"
-  Output: ['transforming', 'powerful']
-"""
-
+import re
 
 def longest_word_per_sentence(paragraph: str) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
-
+    # Split paragraph into sentences using '.', '!', '?' as delimiters
+    sentences = re.split(r'[.!?]+', paragraph)
+    
+    # Remove empty strings and strip whitespace
+    sentences = [sentence.strip() for sentence in sentences if sentence.strip()]
+    
+    result = []
+    
+    for sentence in sentences:
+        # Extract words (alphanumeric characters only)
+        words = re.findall(r'[a-zA-Z]+', sentence)
+        
+        if not words:
+            continue
+            
+        # Find the longest word (first one in case of tie)
+        longest_word = max(words, key=len)
+        result.append(longest_word)
+    
+    return result
 
 if __name__ == "__main__":
     print(longest_word_per_sentence("AI is transforming industries. NLP is very powerful!"))

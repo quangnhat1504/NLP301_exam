@@ -11,14 +11,24 @@ Example:
 """
 
 
+import re
+from collections import Counter
+
 def count_word_frequency(text: str) -> dict[str, int]:
-    import re
-    from collections import Counter
-    if not text: 
-      return {}
-    pattern = r'\b\w+\b'
-    words = re.findall(pattern, text.lower())
-    return dict(sorted(Counter(words).items()))
+    # Convert to lowercase
+    text = text.lower()
+    
+    # Remove punctuation marks (.,!?)
+    text = re.sub(r'[.,!?]', '', text)
+    
+    # Split into words
+    words = text.split()
+    
+    # Count frequency of each word
+    word_counts = Counter(words)
+    
+    # Sort by word alphabetically and return as dictionary
+    return dict(sorted(word_counts.items()))
 
 
 if __name__ == "__main__":

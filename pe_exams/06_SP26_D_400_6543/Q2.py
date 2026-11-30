@@ -9,8 +9,16 @@ Example:
 
 
 def remove_consecutive_chars(text: str) -> str:
-    # TODO: Code của bạn ở đây
-    pass
+    if not text:
+        return text
+    
+    result = [text[0]]  # Start with the first character
+    
+    for i in range(1, len(text)):
+        if text[i] != text[i-1]:  # Only add if different from previous character
+            result.append(text[i])
+    
+    return ''.join(result)
 
 
 if __name__ == "__main__":

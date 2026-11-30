@@ -8,18 +8,31 @@ Example:
 """
 
 
+import re
+from collections import Counter
+
 def term_frequency(text: str) -> list[str]:
-    import re
-    from collections import Counter 
-    if not text: 
-      return []
-    pattern = r'\b\w+\b'
-    text_clean = re.findall (pattern,text.lower())
-    dic = Counter (text_clean)
-    res = []
-    for k,v in sorted(dic.items()): 
-      res.append(f"{k}: {float(v/len(text_clean)):.2f}")
-    return res
+    # Convert to lowercase and extract words (alphanumeric characters only)
+    words = re.findall(r'[a-zA-Z]+', text.lower())
+    
+    # Handle empty input
+    if not words:
+        return []
+    
+    # Count occurrences of each word
+    word_counts = Counter(words)
+    
+    # Calculate total word count
+    total_words = len(words)
+    
+    # Calculate term frequencies and format results
+    result = []
+    for word in sorted(word_counts.keys()):
+        frequency = word_counts[word] / total_words
+        result.append(f"{word}: {frequency:.2f}")
+    
+    return result
+
 
 if __name__ == "__main__":
     for item in term_frequency("Apple banana apple orange apple") or []: print(item)

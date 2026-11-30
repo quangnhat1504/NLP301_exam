@@ -7,8 +7,25 @@ Example: word="the", text="the cat and the dog" -> 40.0
 
 
 def percent(word: str, text: str) -> float:
-    # TODO: Code của bạn ở đây
-    pass
+    # Convert both word and text to lowercase for case-insensitive comparison
+    word = word.lower()
+    text = text.lower()
+    
+    # Split text into words using whitespace and punctuation as delimiters
+    import re
+    words = re.findall(r'\b\w+\b', text)
+    
+    # Count occurrences of the word
+    count = words.count(word)
+    
+    # Calculate percentage
+    if len(words) == 0:
+        return 0.0
+    
+    percentage = (count / len(words)) * 100
+    
+    # Round to 2 decimal places
+    return round(percentage, 2)
 
 
 if __name__ == "__main__":

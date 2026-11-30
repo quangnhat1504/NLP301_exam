@@ -1,0 +1,325 @@
+{
+  "model": "DeepSeek-R1-0528-Qwen3-8B-Q4_K_M",
+  "mode": "repair",
+  "no_think": false,
+  "exams_count": 6,
+  "zero_shot_total": 45,
+  "final_total": 51,
+  "total_possible": 60,
+  "avg_tokens_per_sec": 4.01,
+  "total_inference_sec": 7227.9,
+  "exams": [
+    {
+      "exam": "02_SU26_RE_1111",
+      "zero_shot_score": 4,
+      "final_score": 7,
+      "max_score": 10,
+      "questions": {
+        "Q1": {
+          "attempts": 1,
+          "elapsed_sec": 171.17,
+          "tokens_per_sec": 4.12,
+          "prompt_tokens": 507,
+          "completion_tokens": 640,
+          "had_thinking": true,
+          "code": "import re\n\ndef jaccard_similarity(s1: str, s2: str) -> float:\n    # Preprocess each sentence by converting to lowercase and removing punctuation\n    words1 = set(re.findall(r'[a-z]+', s1.lower()))\n    words2 = set(re.findall(r'[a-z]+', s2.lower()))\n    \n    # Calculate intersection and union of the sets\n    intersection = words1 & words2\n    union = words1 | words2\n    \n    # Handle empty sets to avoid division by zero\n    if not union:\n        return 0.0\n    \n    # Return Jaccard similarity rounded to two decimal places\n    return round(len(intersection) / len(union), 2)\n\nif __name__ == \"__main__\":\n    print(f\"{jaccard_similarity('I love natural language processing', 'I love language models'):.2f}\")\n",
+          "passed": true,
+          "detail": "[PASS] Q1 (+2 marks): jaccard_similarity"
+        },
+        "Q2": {
+          "attempts": 1,
+          "elapsed_sec": 174.36,
+          "tokens_per_sec": 4.14,
+          "prompt_tokens": 508,
+          "completion_tokens": 684,
+          "had_thinking": true,
+          "code": "import re\nfrom collections import Counter\n\ndef term_frequency(text: str) -> list[str]:\n    if not text:\n        return []\n    \n    # Split the text into words and convert to lowercase\n    words = text.lower().split()\n    # Remove punctuation from each word\n    cleaned_words = [re.sub(r'[^\\w\\s]', '', word) for word in words]\n    # Filter out empty strings (resulting from punctuation removal)\n    cleaned_words = [word for word in cleaned_words if word]\n    \n    total_words = len(cleaned_words)\n    if total_words == 0:\n        return []\n    \n    # Count frequency of each word\n    freq_counter = Counter(cleaned_words)\n    \n    # Calculate term frequencies and format to two decimal places\n    result = []\n    for word, count in freq_counter.items():\n        tf = round(count / total_words, 2)\n        result.append(f\"{word}: {tf:.2f}\")\n    \n    # Sort alphabetically (case-insensitive since we used lowercase)\n    return sorted(result, key=lambda x: x.split(':')[0].lower())\n",
+          "passed": true,
+          "detail": "[PASS] Q2 (+2 marks): term_frequency"
+        },
+        "Q3": {
+          "attempts": 3,
+          "elapsed_sec": 942.14,
+          "tokens_per_sec": 3.93,
+          "prompt_tokens": 519,
+          "completion_tokens": 1400,
+          "had_thinking": true,
+          "code": "import re\n\ndef search_sentences(paragraph: str, query: str) -> list[str]:\n    if not paragraph:\n        return []\n    \n    # Split the paragraph into sentences using punctuation as delimiters\n    sentences = re.split(r'[.!?]\\s*', paragraph)\n    \n    # Filter sentences that contain the query word (case-insensitive) as a complete word\n    query_lower = query.lower()\n    result = [sentence.strip() + '.' for sentence in sentences \n              if re.search(r'\\b' + re.escape(query_lower) + r'\\b', sentence, re.IGNORECASE)]\n    \n    return result\n\nif __name__ == \"__main__\":\n    print(search_sentences(\"Python is popular. NLP uses Python! Is Java useful?\", \"python\"))\n",
+          "passed": false,
+          "detail": "[FAIL] Q3 (0/3 marks): search_sentences -> "
+        },
+        "Q4": {
+          "attempts": 2,
+          "elapsed_sec": 415.78,
+          "tokens_per_sec": 4.05,
+          "prompt_tokens": 496,
+          "completion_tokens": 874,
+          "had_thinking": true,
+          "code": "def match_prefix(words: list[str], prefix: str) -> list[str]:\n    lower_prefix = prefix.lower()\n    seen = set()\n    matches = []\n    for word in words:\n        # Skip if word is empty string\n        if not word:\n            continue\n        # Check case-insensitive prefix match\n        if word.lower().startswith(lower_prefix):\n            # Use lowercase version to check for duplicates, but keep original word\n            normalized_word = word.lower()\n            if normalized_word not in seen:\n                seen.add(normalized_word)\n                matches.append(word)\n    return sorted(matches, key=lambda x: (x.lower(), x))\n\nif __name__ == \"__main__\":\n    print(match_prefix([\"apple\", \"Application\", \"apply\", \"banana\", \"apple\"], \"app\"))\n",
+          "passed": true,
+          "detail": "[PASS] Q4 (+3 marks): match_prefix"
+        }
+      }
+    },
+    {
+      "exam": "04_SP26_B_401",
+      "zero_shot_score": 7,
+      "final_score": 10,
+      "max_score": 10,
+      "questions": {
+        "Q1": {
+          "attempts": 1,
+          "elapsed_sec": 220.19,
+          "tokens_per_sec": 4.07,
+          "prompt_tokens": 518,
+          "completion_tokens": 855,
+          "had_thinking": true,
+          "code": "import re\n\n\ndef clean_system_log(text: str) -> str:\n    if text is None or len(text) == 0:\n        return \"\"\n    # Remove all digits\n    no_digits = re.sub(r'\\d+', '', text)\n    # Normalize spaces by replacing multiple spaces with a single space and trimming leading/trailing spaces\n    normalized = re.sub(r'\\s+', ' ', no_digits).strip()\n    return normalized\n\n\nif __name__ == \"__main__\":\n    print(repr(clean_system_log(\"Error404 occurred at 10:45 on server123\")))\n",
+          "passed": true,
+          "detail": "[PASS] Q1 (+2 marks): clean_system_log"
+        },
+        "Q2": {
+          "attempts": 1,
+          "elapsed_sec": 158.28,
+          "tokens_per_sec": 4.2,
+          "prompt_tokens": 445,
+          "completion_tokens": 634,
+          "had_thinking": true,
+          "code": "import re\n\ndef count_unique_bigrams(text: str) -> int:\n    # Split the text into words using regex to handle punctuation and spaces\n    words = re.findall(r'\\b\\w+\\b', text.lower())\n    \n    # If there are less than two words, return 0 since no bigrams can be formed\n    if len(words) < 2:\n        return 0\n        \n    # Create a set to store unique bigrams (convert tuple to string for easier comparison)\n    bigram_set = set()\n    for i in range(len(words) - 1):\n        bigram = words[i] + ' ' + words[i+1]\n        bigram_set.add(bigram)\n        \n    return len(bigram_set)\n\nif __name__ == \"__main__\":\n    print(count_unique_bigrams(\"smart phone with smart features and smart design\"))\n",
+          "passed": true,
+          "detail": "[PASS] Q2 (+2 marks): count_unique_bigrams"
+        },
+        "Q3": {
+          "attempts": 2,
+          "elapsed_sec": 438.57,
+          "tokens_per_sec": 4.13,
+          "prompt_tokens": 511,
+          "completion_tokens": 695,
+          "had_thinking": true,
+          "code": "import re\n\n\ndef extract_forum_tags(text: str) -> list[str]:\n    if not text:\n        return []\n    \n    pattern = r'\\$(\\w+)'  # This matches $ followed by word characters (letters, digits, underscores)\n    matches = re.findall(pattern, text)\n    \n    # Filter out any matches that contain non-letter characters after the $\n    filtered_matches = [('$' + tag) if tag.isalpha() else None for tag in matches]\n    filtered_matches = [tag for tag in filtered_matches if tag is not None]\n    \n    return filtered_matches\n\n\nif __name__ == \"__main__\":\n    print(extract_forum_tags(\"Discussing $AI and $MachineLearning in $2025 trends and $DataScience!\"))\n",
+          "passed": true,
+          "detail": "[PASS] Q3 (+3 marks): extract_forum_tags"
+        },
+        "Q4": {
+          "attempts": 1,
+          "elapsed_sec": 241.46,
+          "tokens_per_sec": 4.03,
+          "prompt_tokens": 518,
+          "completion_tokens": 929,
+          "had_thinking": true,
+          "code": "import re\nfrom collections import Counter\n\ndef are_identical_word_usage(s1: str, s2: str) -> bool:\n    # Preprocess each string by converting to lowercase and removing punctuation\n    clean_s1 = re.sub(r'[^\\w\\s]', '', s1.lower())\n    clean_s2 = re.sub(r'[^\\w\\s]', '', s2.lower())\n    \n    # Split the cleaned strings into words\n    words1 = clean_s1.split()\n    words2 = clean_s2.split()\n    \n    # Count word frequencies for both strings\n    freq1 = Counter(words1)\n    freq2 = Counter(words2)\n    \n    # Compare the frequency distributions\n    return freq1 == freq2\n\nif __name__ == \"__main__\":\n    print(are_identical_word_usage(\"AI will change the world\", \"the world will change AI\"))  # Expected: True\n",
+          "passed": true,
+          "detail": "[PASS] Q4 (+3 marks): are_identical_word_usage"
+        }
+      }
+    },
+    {
+      "exam": "06_SP26_D_400_6543",
+      "zero_shot_score": 7,
+      "final_score": 7,
+      "max_score": 10,
+      "questions": {
+        "Q1": {
+          "attempts": 1,
+          "elapsed_sec": 146.64,
+          "tokens_per_sec": 4.19,
+          "prompt_tokens": 439,
+          "completion_tokens": 582,
+          "had_thinking": true,
+          "code": "import re\n\ndef count_lowercase_words(text: str) -> int:\n    # If the input is empty string, return 0\n    if text.strip() == \"\":\n        return 0\n    \n    # Split the text into words using regex to handle punctuation and spaces\n    words = re.findall(r'\\b\\w+\\b', text)\n    \n    # Count words that contain only lowercase letters\n    count = sum(1 for word in words if word.islower())\n    \n    return count\n\nif __name__ == \"__main__\":\n    print(count_lowercase_words(\"This product is amazing and works Perfectly.\"))\n",
+          "passed": true,
+          "detail": "[PASS] Q1 (+2 marks): count_lowercase_words"
+        },
+        "Q2": {
+          "attempts": 1,
+          "elapsed_sec": 173.36,
+          "tokens_per_sec": 4.15,
+          "prompt_tokens": 457,
+          "completion_tokens": 686,
+          "had_thinking": true,
+          "code": "import re\n\n\ndef remove_consecutive_chars(text: str) -> str:\n    return re.sub(r'(.)\\1+', r'\\1', text)\n\n\nif __name__ == \"__main__\":\n    print(repr(remove_consecutive_chars(\"heyyy!!! I loooove NLP\")))\n",
+          "passed": true,
+          "detail": "[PASS] Q2 (+2 marks): remove_consecutive_chars"
+        },
+        "Q3": {
+          "attempts": 3,
+          "elapsed_sec": 679.22,
+          "tokens_per_sec": 4.09,
+          "prompt_tokens": 511,
+          "completion_tokens": 840,
+          "had_thinking": true,
+          "code": "\"\"\"\nĐề SP26 Bộ D (nlp301c-sp26-no2-pe-re-400 / 6543) - Q3 (3 marks)\n\nExtract all valid job titles from a recruitment post (starts with uppercase letter, contains only letters and spaces, at least 2 words long).\nExample:\n  Input:  \"We are hiring Data Scientist and Software Engineer. Join our team as a Junior Developer!\"\n  Output: ['Data Scientist', 'Software Engineer', 'Junior Developer']\n\"\"\"\n\nimport re\n\ndef extract_job_titles(text: str) -> list[str]:\n    if not text:\n        return []\n    \n    # Use regex to find all sequences that start with an uppercase letter and contain only letters and spaces\n    pattern = r'\\b[A-Z][a-zA-Z\\s]+\\b'\n    matches = re.findall(pattern, text)\n    \n    # Filter out any matches that are less than 2 words long (shouldn't happen due to pattern but still safe)\n    valid_titles = [match for match in matches if len(match.split()) >= 2]\n    \n    return valid_titles\n\n\nif __name__ == \"__main__\":\n    print(extract_job_titles(\"We are hiring Data Scientist and Software Engineer. Join our team as a Junior Developer!\"))\n",
+          "passed": false,
+          "detail": "[FAIL] Q3 (0/3 marks): extract_job_titles -> "
+        },
+        "Q4": {
+          "attempts": 1,
+          "elapsed_sec": 193.63,
+          "tokens_per_sec": 4.12,
+          "prompt_tokens": 504,
+          "completion_tokens": 752,
+          "had_thinking": true,
+          "code": "import re\n\ndef longest_word_per_sentence(paragraph: str) -> list[str]:\n    # Split the paragraph into sentences using '.', '!', '?'\n    sentences = re.split(r'[.!?]+', paragraph)\n    # Remove any empty strings resulting from trailing delimiters\n    sentences = [s.strip() for s in sentences if s.strip()]\n    \n    result = []\n    for sentence in sentences:\n        words = sentence.split()\n        # If there are no words, skip this sentence\n        if not words:\n            continue\n            \n        # Find the longest word(s) by length\n        max_length = 0\n        longest_words = []\n        for word in words:\n            # Remove any non-alphanumeric characters from the word (keeping apostrophes and hyphens might be needed, but example doesn't have them)\n            clean_word = re.sub(r'[^a-zA-Z0-9]', '', word)\n            length = len(clean_word)\n            \n            if length > max_length:\n                max_length = length\n                longest_words = [clean_word]\n            elif length == max_length:\n                longest_words.append(clean_word)\n                \n        # If there's a tie, return the first one encountered in the sentence\n        if longest_words:\n            result.append(longest_words[0])\n    \n    return result\n\nif __name__ == \"__main__\":\n    print(longest_word_per_sentence(\"AI is transforming industries. NLP is very powerful!\"))\n",
+          "passed": true,
+          "detail": "[PASS] Q4 (+3 marks): longest_word_per_sentence"
+        }
+      }
+    },
+    {
+      "exam": "08_SU24_PE1_2632",
+      "zero_shot_score": 10,
+      "final_score": 10,
+      "max_score": 10,
+      "questions": {
+        "Q1": {
+          "attempts": 1,
+          "elapsed_sec": 133.98,
+          "tokens_per_sec": 4.21,
+          "prompt_tokens": 503,
+          "completion_tokens": 520,
+          "had_thinking": true,
+          "code": "import re\n\ndef sentence_to_word_list(sentence: str) -> list[str]:\n    # Remove leading/trailing whitespace\n    stripped_sentence = sentence.strip()\n    # Split into words using regex to handle punctuation\n    words = re.findall(r'\\b\\w+\\b', stripped_sentence)\n    return words\n",
+          "passed": true,
+          "detail": "[PASS] Q1 (+2 marks): sentence_to_word_list"
+        },
+        "Q2": {
+          "attempts": 1,
+          "elapsed_sec": 94.75,
+          "tokens_per_sec": 4.24,
+          "prompt_tokens": 451,
+          "completion_tokens": 367,
+          "had_thinking": true,
+          "code": "def convert_to_lowercase(input_file: str, output_file: str) -> None:\n    try:\n        with open(input_file, 'r', encoding='utf-8') as infile:\n            content = infile.read()\n        lowercase_content = content.lower()\n        with open(output_file, 'w', encoding='utf-8') as outfile:\n            outfile.write(lowercase_content)\n    except FileNotFoundError:\n        print(f\"Error: Input file '{input_file}' not found.\")\n    except Exception as e:\n        print(f\"An error occurred: {e}\")\n",
+          "passed": true,
+          "detail": "[PASS] Q2 (+2 marks): convert_to_lowercase"
+        },
+        "Q3": {
+          "attempts": 1,
+          "elapsed_sec": 139.48,
+          "tokens_per_sec": 4.19,
+          "prompt_tokens": 475,
+          "completion_tokens": 548,
+          "had_thinking": true,
+          "code": "import spacy\n\ndef extract_named_entities(document: str) -> list[tuple[str, str]]:\n    nlp = spacy.load(\"en_core_web_sm\")\n    doc = nlp(document)\n    return [(ent.text, ent.label_) for ent in doc.ents]\n\nif __name__ == \"__main__\":\n    print(extract_named_entities(\"Apple Inc. is an American multinational technology company. Its headquarters are in Cupertino, California.\"))\n",
+          "passed": true,
+          "detail": "[PASS] Q3 (+3 marks): extract_named_entities"
+        },
+        "Q4": {
+          "attempts": 1,
+          "elapsed_sec": 132.25,
+          "tokens_per_sec": 4.24,
+          "prompt_tokens": 450,
+          "completion_tokens": 526,
+          "had_thinking": true,
+          "code": "import re\n\ndef sort_sentence(sentence: str) -> str:\n    words = re.findall(r'\\b\\w+\\b', sentence)\n    sorted_words = sorted(words)\n    return ' '.join(sorted_words)\n\nif __name__ == \"__main__\":\n    print(repr(sort_sentence(\"the quick brown fox jumps over the lazy dog\")))\n",
+          "passed": true,
+          "detail": "[PASS] Q4 (+3 marks): sort_sentence"
+        }
+      }
+    },
+    {
+      "exam": "10_SP24_PE1_1904",
+      "zero_shot_score": 10,
+      "final_score": 10,
+      "max_score": 10,
+      "questions": {
+        "Q1": {
+          "attempts": 1,
+          "elapsed_sec": 268.54,
+          "tokens_per_sec": 3.99,
+          "prompt_tokens": 548,
+          "completion_tokens": 1023,
+          "had_thinking": true,
+          "code": "def filter_flowers(flowers: list[str]) -> tuple[list[str], list[str]]:\n    ending_with_lia = []\n    longer_than_8 = []\n    for flower in flowers:\n        if flower.endswith('lia'):\n            ending_with_lia.append(flower)\n        if len(flower) > 8:\n            longer_than_8.append(flower)\n    return (ending_with_lia, longer_than_8)\n\nif __name__ == \"__main__\":\n    print(filter_flowers(['camellia', 'pendulum', 'petunias', 'begonia', 'dahlia', 'hostas', 'pelorism', 'paperwhite']))\n",
+          "passed": true,
+          "detail": "[PASS] Q1 (+2 marks): filter_flowers"
+        },
+        "Q2": {
+          "attempts": 1,
+          "elapsed_sec": 128.7,
+          "tokens_per_sec": 4.21,
+          "prompt_tokens": 447,
+          "completion_tokens": 509,
+          "had_thinking": true,
+          "code": "def first_three_words(text: str) -> list[str]:\n    # Split the text into words using space as separator\n    words = text.split()\n    # Return the first three words if available, otherwise return all words\n    return words[:3]\n",
+          "passed": true,
+          "detail": "[PASS] Q2 (+2 marks): first_three_words"
+        },
+        "Q3": {
+          "attempts": 1,
+          "elapsed_sec": 262.91,
+          "tokens_per_sec": 4.04,
+          "prompt_tokens": 492,
+          "completion_tokens": 1026,
+          "had_thinking": true,
+          "code": "import re\n\ndef extract_fpt_emails(text: str) -> list[str]:\n    if not text:\n        return []\n    pattern = r'\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Z|a-z]{2,}\\b'\n    emails = re.findall(pattern, text)\n    fpt_emails = [email for email in emails if email.endswith('@fpt.edu.vn')]\n    return fpt_emails\n\nif __name__ == \"__main__\":\n    print(extract_fpt_emails(\"Please contact us at contact@fpt.edu.vn for further information. You can also give feedback at feedback@gmail.com\"))\n",
+          "passed": true,
+          "detail": "[PASS] Q3 (+3 marks): extract_fpt_emails"
+        },
+        "Q4": {
+          "attempts": 1,
+          "elapsed_sec": 105.61,
+          "tokens_per_sec": 4.21,
+          "prompt_tokens": 432,
+          "completion_tokens": 413,
+          "had_thinking": true,
+          "code": "from collections import Counter\n\ndef sort_by_frequency(words: list[str]) -> list[str]:\n    # Count frequencies of each word\n    freq_counter = Counter(words)\n    # Get unique words and sort by frequency in ascending order\n    sorted_words = sorted(freq_counter.keys(), key=lambda x: freq_counter[x])\n    return sorted_words\n\nif __name__ == \"__main__\":\n    print(sort_by_frequency(['table']*10 + ['chair']*9))\n",
+          "passed": true,
+          "detail": "[PASS] Q4 (+3 marks): sort_by_frequency"
+        }
+      }
+    },
+    {
+      "exam": "11_SU23_PE2_663",
+      "zero_shot_score": 7,
+      "final_score": 7,
+      "max_score": 10,
+      "questions": {
+        "Q1": {
+          "attempts": 1,
+          "elapsed_sec": 250.52,
+          "tokens_per_sec": 4.05,
+          "prompt_tokens": 464,
+          "completion_tokens": 978,
+          "had_thinking": true,
+          "code": "r\"\"\"\nĐề SU23 PE2 (nlp301-pe2-su-2023-663) - Q1 (2 marks)\n\nDefine a function `percent(word, text)` that calculates how often a given word occurs in a text and expresses the result as a percentage (rounded to 2 decimal places).\nExample: word=\"the\", text=\"the cat and the dog\" -> 40.0\n\"\"\"\n\n\ndef percent(word: str, text: str) -> float:\n    words = text.split()\n    count = sum(1 for w in words if w == word)\n    total = len(words)\n    if total == 0:\n        return 0.0\n    percentage = (count / total) * 100\n    return round(percentage, 2)\n\n\nif __name__ == \"__main__\":\n    print(percent(\"the\", \"the cat and the dog\"))\n",
+          "passed": true,
+          "detail": "[PASS] Q1 (+2 marks): percent"
+        },
+        "Q2": {
+          "attempts": 1,
+          "elapsed_sec": 233.24,
+          "tokens_per_sec": 4.07,
+          "prompt_tokens": 526,
+          "completion_tokens": 909,
+          "had_thinking": true,
+          "code": "r\"\"\"\nĐề SU23 PE2 (nlp301-pe2-su-2023-663) - Q2 (2 marks)\n\nWrite a Python NLTK program (WordPunctTokenizer) to split all punctuation into separate tokens.\nExample:\n  Input:  \"Reset your password if you just can't remember your old one.\"\n  Output: ['Reset', 'your', 'password', 'if', 'you', 'just', 'can', \"'\", 't', 'remember', 'your', 'old', 'one', '.']\n\"\"\"\n\nimport nltk\nfrom nltk.tokenize import WordPunctTokenizer\n\ndef split_punctuation(text: str) -> list[str]:\n    tokenizer = WordPunctTokenizer()\n    return tokenizer.tokenize(text)\n\nif __name__ == \"__main__\":\n    print(split_punctuation(\"Reset your password if you just can't remember your old one.\"))\n",
+          "passed": true,
+          "detail": "[PASS] Q2 (+2 marks): split_punctuation"
+        },
+        "Q3": {
+          "attempts": 1,
+          "elapsed_sec": 253.84,
+          "tokens_per_sec": 3.98,
+          "prompt_tokens": 615,
+          "completion_tokens": 956,
+          "had_thinking": true,
+          "code": "from nltk.tokenize import WordPunctTokenizer\nfrom nltk.probability import FreqDist\n\ndef short_words_freqdist(text: str) -> list[str]:\n    tokenizer = WordPunctTokenizer()\n    tokens = tokenizer.tokenize(text)\n    words = [token for token in tokens if token.isalpha() and len(token) < 4]\n    freq_dist = FreqDist(words)\n    sorted_words = sorted(freq_dist.keys(), key=lambda x: (-freq_dist[x], x))\n    return sorted_words\n\nif __name__ == \"__main__\":\n    import doctest\n    doctest.testmod()\n",
+          "passed": true,
+          "detail": "[PASS] Q3 (+3 marks): short_words_freqdist"
+        },
+        "Q4": {
+          "attempts": 3,
+          "elapsed_sec": 1269.28,
+          "tokens_per_sec": 3.95,
+          "prompt_tokens": 471,
+          "completion_tokens": 1387,
+          "had_thinking": true,
+          "code": "To solve this problem, we need to identify pronouns in a given text and pair them with their respective object names from the most recent noun phrase that occurred before them. The solution involves parsing the text to detect both pronouns and noun phrases, then matching each pronoun with the last encountered noun phrase.\n\n### Approach\n1. **Identify Pronouns**: We first define a list of pronouns to look for in the text.\n2. **Detect Noun Phrases**: Using a regular expression, we scan the text to find common noun phrases such as \"a dog\", \"my sister\", etc. The regex pattern is designed to match phrases starting with an optional possessive pronoun (like \"my\", \"your\") followed by a noun from a predefined list.\n3. **Track Last Occurrence**: We maintain a dictionary to keep track of the last occurrence of each noun phrase in the text.\n4. **Pair Pronouns with Noun Phrases**: For each pronoun found, we check if there was a noun phrase before it. If so, we pair the pronoun with the most recent noun phrase and record this pair.\n\n### Solution Code\n```python\nr\"\"\"\nĐề SU23 PE2 (nlp301-pe2-su-2023-663) - Q4 (3 marks)\n\nReplace/pair the pronouns in the text with their respective object names.\nExample:\n  Input:  \" My sister has a dog and she loves him\"\n  Desired pairs: [('My sister', 'she'), ('a dog', 'him')]\n\"\"\"\n\nimport re\nfrom collections import defaultdict\n\ndef pair_pronouns_objects(text: str) -> list[tuple[str, str]]:\n    if not text:\n        return []\n    \n    # Define the list of pronouns and nouns for noun phrases\n    pronouns = ['i', 'you', 'he', 'she', 'it', 'they', 'we', 'your', 'their', 'his', 'her']\n    nouns_list = ['sister', 'dog', 'cat', 'bird', 'car', 'house', 'friend', 'book', 'pen', \n                  'apple', 'banana', 'child', 'parent', 'teacher', 'student', 'animal', \n                  'person', 'thing', 'stuff', 'item', 'object']\n    \n    # Combine pronouns and nouns for the regex pattern\n    # We want to match phrases that start with an optional possessive pronoun (my, your) followed by a noun.\n    # The pattern should be case-insensitive.\n    pattern = r'(\\b(?:' + '|'.join(pronouns) + r'|)?\\s*(?:a|an|the)\\s*(?:' + '|'.join(nouns_list) + r')\\b)'\n    \n    # First, find all noun phrases and their positions in the text\n    noun_phrase_positions = defaultdict(list)\n    matches = re.finditer(pattern, text, flags=re.IGNORECASE)\n    for match in matches:\n        phrase = match.group().strip().lower()\n        start, end = match.span()\n        noun_phrase_positions[phrase].append(start)\n    \n    # Now, find all pronouns and their positions\n    pronoun_positions = []\n    words = text.split()\n    for i, word in enumerate(words):\n        if word.lower() in pronouns:\n            pronoun_positions.append(i)\n    \n    # We'll create a list to record the pairs: (noun_phrase, pronoun)\n    result = []\n    i = 0\n    while i < len(words):\n        word = words[i].lower()\n        if word in pronouns:\n            # Look for the most recent noun phrase before this position\n            j = i - 1\n            found_phrase = None\n            while j >= 0:\n                # Check if there's a noun phrase ending at or before j\n                for phrase, positions in noun_phrase_positions.items():\n                    if positions and positions[-1] < i:\n                        found_phrase = phrase\n                        break\n                if found_phrase is not None:\n                    break\n                j -= 1\n            \n            if found_phrase is not None:\n                result.append((match.group().strip(), word))\n            else:\n                # If no noun phrase found, we might need to consider the entire text or other heuristics?\n                # But according to the problem, we should only pair with existing noun phrases.\n                # In this case, if there's no noun phrase before the pronoun, we skip it.\n                pass\n            i += 1\n        else:\n            i\n",
+          "passed": false,
+          "detail": "[FAIL] Q4 (0/3 marks): pair_pronouns_objects -> invalid syntax (Q4.py, line 1)"
+        }
+      }
+    }
+  ]
+}

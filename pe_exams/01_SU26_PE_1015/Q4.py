@@ -9,9 +9,37 @@ Example:
 
 
 def is_valid_ipv4(text: str) -> bool:
-    parts = text.strip().split('.')
-    return len(parts) == 4 and all(p.isascii()and p.isdigit() and 0 <= int(p) <= 255  for p in parts)
-      
+    # Check if the input is a string
+    if not isinstance(text, str):
+        return False
+    
+    # Split the text by dots
+    parts = text.split('.')
+    
+    # Check if there are exactly 4 parts
+    if len(parts) != 4:
+        return False
+    
+    # Check each part
+    for part in parts:
+        # Check if part is empty
+        if not part:
+            return False
+        
+        # Check if part contains only digits
+        if not part.isdigit():
+            return False
+        
+        # Check for leading zeros (except for "0" itself)
+        if len(part) > 1 and part[0] == '0':
+            return False
+        
+        # Convert to integer and check range
+        num = int(part)
+        if num < 0 or num > 255:
+            return False
+    
+    return True
 
 
 if __name__ == "__main__":

@@ -10,8 +10,40 @@ Example:
 
 
 def extract_positive_words(review: str) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
+    positive_words = ['good', 'great', 'excellent', 'amazing', 'fantastic']
+    seen = set()
+    result = []
+    
+    # Convert review to lowercase for case-insensitive comparison
+    review_lower = review.lower()
+    
+    # Check each positive word in the order they appear in the original list
+    # But we want to preserve their order of appearance in the text
+    words_found = []
+    
+    for word in positive_words:
+        if word in review_lower:
+            words_found.append(word)
+    
+    # Now, we need to find the actual order of first appearance in text
+    # Let's find positions of each found word and sort by position
+    word_positions = []
+    for word in words_found:
+        pos = review_lower.find(word)
+        word_positions.append((word, pos))
+    
+    # Sort by position and extract unique words preserving order
+    word_positions.sort(key=lambda x: x[1])
+    
+    # Extract unique words in order
+    seen = set()
+    result = []
+    for word, _ in word_positions:
+        if word not in seen:
+            result.append(word)
+            seen.add(word)
+    
+    return result
 
 
 if __name__ == "__main__":

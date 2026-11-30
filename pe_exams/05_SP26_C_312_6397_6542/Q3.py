@@ -9,8 +9,20 @@ Example:
 
 
 def extract_capitalized_words(headline: str) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
+    if not headline:
+        return []
+    
+    words = headline.split()
+    capitalized_words = []
+    
+    for word in words:
+        # Check if word starts with uppercase letter
+        if word and word[0].isupper():
+            # Check if all remaining letters are lowercase
+            if word[1:].islower() or len(word) == 1:
+                capitalized_words.append(word)
+    
+    return capitalized_words
 
 
 if __name__ == "__main__":

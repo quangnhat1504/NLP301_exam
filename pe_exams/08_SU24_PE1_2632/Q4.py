@@ -9,8 +9,14 @@ Example:
 
 
 def sort_sentence(sentence: str) -> str:
-    # TODO: Code của bạn ở đây
-    pass
+    # Split the sentence into words
+    words = sentence.split()
+    
+    # Sort the words alphabetically
+    sorted_words = sorted(words)
+    
+    # Join the sorted words back with spaces
+    return " ".join(sorted_words)
 
 
 if __name__ == "__main__":

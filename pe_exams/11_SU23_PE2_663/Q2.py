@@ -8,9 +8,11 @@ Example:
 """
 
 
+from nltk.tokenize import WordPunctTokenizer
+
 def split_punctuation(text: str) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
+    tokenizer = WordPunctTokenizer()
+    return tokenizer.tokenize(text)
 
 
 if __name__ == "__main__":

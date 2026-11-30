@@ -1,21 +1,23 @@
-r"""
-Đề SP26 Bộ B (nlp301c-sp26-no1-pe-re-401) - Q4 (3 marks)
-
-Write a program that checks whether two chatbot responses are semantically identical in terms of word usage.
-Ignore case, punctuation, and word order; compare based on word frequency.
-Example:
-  "AI will change the world" vs "the world will change AI" -> True
-  "AI is powerful" vs "AI is very powerful" -> False
-"""
-
+import re
+from collections import Counter
 
 def are_identical_word_usage(s1: str, s2: str) -> bool:
-    import re
-    from collections import Counter
-    pattern = r'\b\w+\b'
-    s1_clean = re.findall(pattern, s1.lower())
-    s2_clean = re.findall(pattern, s2.lower())
-    return Counter(s1_clean) == Counter(s2_clean)
+    # Convert to lowercase and extract words (alphanumeric characters only)
+    def get_words(text):
+        # Extract alphanumeric characters and convert to lowercase
+        words = re.findall(r'[a-zA-Z0-9]+', text.lower())
+        return words
+    
+    # Get word lists for both strings
+    words1 = get_words(s1)
+    words2 = get_words(s2)
+    
+    # Create frequency counters for both word lists
+    counter1 = Counter(words1)
+    counter2 = Counter(words2)
+    
+    # Compare the frequency counters
+    return counter1 == counter2
 
 if __name__ == "__main__":
     print(are_identical_word_usage("AI will change the world", "the world will change AI"))

@@ -9,8 +9,26 @@ Example:
 
 
 def extract_long_words(text: str) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
+    if not text:
+        return []
+    
+    # Split the text into words and convert to lowercase for case-insensitive comparison
+    words = text.lower().split()
+    
+    # Use a set to track seen words (case-insensitive)
+    seen = set()
+    result = []
+    
+    for word in words:
+        # Remove punctuation from the word for length check
+        clean_word = ''.join(char for char in word if char.isalnum())
+        
+        # Check if word is longer than 5 characters and not already seen
+        if len(clean_word) > 5 and clean_word not in seen:
+            result.append(word)  # Add original word (with punctuation) to result
+            seen.add(clean_word)
+    
+    return result
 
 
 if __name__ == "__main__":

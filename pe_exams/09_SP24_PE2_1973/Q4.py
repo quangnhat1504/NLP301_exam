@@ -8,8 +8,23 @@ Example:
 
 
 def build_word_vowels(word_list: list[str]) -> list[list[set[str]]]:
-    # TODO: Code của bạn ở đây
-    pass
+    # Define vowels
+    vowels = set('aeiouAEIOU')
+    
+    # Find maximum length and maximum number of vowels
+    max_length = max(len(word) for word in word_list) if word_list else 0
+    max_vowels = max(sum(1 for c in word if c in vowels) for word in word_list) if word_list else 0
+    
+    # Initialize 2D array of sets
+    word_vowels = [[set() for _ in range(max_vowels + 1)] for _ in range(max_length + 1)]
+    
+    # Process each word
+    for word in word_list:
+        length = len(word)
+        vowel_count = sum(1 for c in word if c in vowels)
+        word_vowels[length][vowel_count].add(word)
+    
+    return word_vowels
 
 
 if __name__ == "__main__":

@@ -9,15 +9,26 @@ Example:
 """
 
 
+import re
+from collections import Counter
+
 def is_spam(tweet: str) -> bool:
-    from collections import Counter 
-    import re
-    if not tweet: 
-      return False
-    pattern = r'\b\w+\b'
-  
-    words = re.findall(pattern, tweet.lower())
-    return any(c>3 for c in Counter(words).values())
+    # Convert to lowercase and remove punctuation
+    cleaned_tweet = re.sub(r'[^\w\s]', '', tweet.lower())
+    
+    # Split into words
+    words = cleaned_tweet.split()
+    
+    # Count word frequencies
+    word_counts = Counter(words)
+    
+    # Check if any word appears more than 3 times
+    for count in word_counts.values():
+        if count > 3:
+            return True
+    
+    return False
+
 
 if __name__ == "__main__":
     print(is_spam("Buy now buy now buy now buy now amazing deal"))

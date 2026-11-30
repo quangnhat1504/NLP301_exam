@@ -1,17 +1,29 @@
-r"""
-Đề SP26 Bộ D (nlp301c-sp26-no2-pe-re-400 / 6543) - Q3 (3 marks)
-
-Extract all valid job titles from a recruitment post (starts with uppercase letter, contains only letters and spaces, at least 2 words long).
-Example:
-  Input:  "We are hiring Data Scientist and Software Engineer. Join our team as a Junior Developer!"
-  Output: ['Data Scientist', 'Software Engineer', 'Junior Developer']
-"""
-
+import re
 
 def extract_job_titles(text: str) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
-
-
-if __name__ == "__main__":
-    print(extract_job_titles("We are hiring Data Scientist and Software Engineer. Join our team as a Junior Developer!"))
+    # Find all potential job titles using regex pattern
+    # Pattern looks for sequences starting with uppercase letter, containing letters and spaces, at least 2 words
+    pattern = r'\b[A-Z][a-zA-Z\s]*[A-Z][a-zA-Z\s]*\b'
+    
+    matches = re.findall(pattern, text)
+    
+    result = []
+    for match in matches:
+        cleaned = match.strip()
+        if not cleaned:
+            continue
+            
+        # Split into words and validate
+        words = cleaned.split()
+        if len(words) >= 2 and all(word.isalpha() for word in words):
+            result.append(cleaned)
+    
+    # Remove duplicates while preserving order
+    seen = set()
+    final_result = []
+    for title in result:
+        if title not in seen:
+            seen.add(title)
+            final_result.append(title)
+    
+    return final_result

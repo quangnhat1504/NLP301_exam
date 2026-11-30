@@ -8,10 +8,24 @@ Example:
 """
 
 
-def short_words_freqdist(text: str) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
+from nltk.tokenize import WordPunctTokenizer
+from nltk.probability import FreqDist
+import re
 
+def short_words_freqdist(text: str) -> list[str]:
+    # Tokenize the text into words
+    tokenizer = WordPunctTokenizer()
+    tokens = tokenizer.tokenize(text)
+    
+    # Filter words with less than 4 letters (only alphabetic characters)
+    short_words = [word.lower() for word in tokens 
+                   if re.match(r'^[a-zA-Z]+$', word) and len(word) < 4]
+    
+    # Create frequency distribution
+    freq_dist = FreqDist(short_words)
+    
+    # Return words sorted by frequency (descending)
+    return [word for word, freq in freq_dist.most_common()]
 
 if __name__ == "__main__":
     print(short_words_freqdist("He would also attend the opening ceremony for the construction of the U.S. Embassy complex in Cau Giay District, as well as meeting students, teachers and scientists at the Hanoi University of Science and Technology"))

@@ -9,8 +9,24 @@ Example:
 
 
 def word_frequency(text: str) -> dict[str, int]:
-    # TODO: Code của bạn ở đây
-    pass
+    # Convert text to lowercase
+    text = text.lower()
+    
+    # Split the text into words
+    words = text.split()
+    
+    # Count frequency of each word
+    freq_dict = {}
+    for word in words:
+        if word in freq_dict:
+            freq_dict[word] += 1
+        else:
+            freq_dict[word] = 1
+    
+    # Sort the dictionary alphabetically by key
+    sorted_freq_dict = dict(sorted(freq_dict.items()))
+    
+    return sorted_freq_dict
 
 
 if __name__ == "__main__":

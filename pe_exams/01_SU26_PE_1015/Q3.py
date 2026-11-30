@@ -8,15 +8,22 @@ Example:
 """
 
 
-def word_length_counts(text: str) -> dict[int, int]:
-    import re
-    from collections import Counter 
-    patterns  = r'\b[a-zA-Z]+\b'
-    words = re.findall(patterns,text.lower())
-    dic = {}
-    for w in words: 
-      dic[len(w)] = dic.get(len(w), 0) + 1
+import re
+from collections import Counter
 
-    return dict(sorted(dic.items()))
+def word_length_counts(text: str) -> dict[int, int]:
+    # Remove punctuation and split into words
+    words = re.findall(r'[a-zA-Z]+', text)
+    
+    # Calculate lengths of each word
+    lengths = [len(word) for word in words]
+    
+    # Count occurrences of each length
+    length_counts = Counter(lengths)
+    
+    # Return as a regular dict sorted by keys (ascending order)
+    return dict(sorted(length_counts.items()))
+
+
 if __name__ == "__main__":
     print(word_length_counts("AI makes language processing easier"))

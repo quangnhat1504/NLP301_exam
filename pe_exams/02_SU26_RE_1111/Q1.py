@@ -9,17 +9,30 @@ Example:
 """
 
 
+import re
+from typing import Set
+
 def jaccard_similarity(s1: str, s2: str) -> float:
-    import re
-    if not s1 or not s2: 
-      return 0
-    pattern = r'\b\w+\b'
-  
-    s1_clean = re.findall(pattern, s1.lower())
-    s2_clean = re.findall(pattern, s2.lower())
-    union = set(s1_clean) | set(s2_clean) 
+    # Convert to lowercase and extract words (alphanumeric characters only)
+    def get_words(sentence: str) -> Set[str]:
+        # Extract alphanumeric words and convert to lowercase
+        words = re.findall(r'[a-zA-Z0-9]+', sentence.lower())
+        return set(words)
     
-    return round(len(set(s1_clean) & set(s2_clean)) /len(union), 2) if union else 0
+    # Get unique words for both sentences
+    words1 = get_words(s1)
+    words2 = get_words(s2)
+    
+    # Calculate Jaccard similarity: |A ∩ B| / |A ∪ B|
+    intersection = words1.intersection(words2)
+    union = words1.union(words2)
+    
+    # Handle edge case where both sentences are empty
+    if len(union) == 0:
+        return 0.0
+    
+    similarity = len(intersection) / len(union)
+    return round(similarity, 2)
 
 
 if __name__ == "__main__":

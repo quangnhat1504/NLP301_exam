@@ -7,8 +7,15 @@ Example: 10 occurrences of 'table' and 9 occurrences of 'chair' -> ['chair', 'ta
 
 
 def sort_by_frequency(words: list[str]) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
+    # Count frequency of each word
+    freq_dict = {}
+    for word in words:
+        freq_dict[word] = freq_dict.get(word, 0) + 1
+    
+    # Sort by frequency (ascending) and then by alphabetical order for ties
+    sorted_words = sorted(freq_dict.keys(), key=lambda x: (freq_dict[x], x))
+    
+    return sorted_words
 
 
 if __name__ == "__main__":

@@ -9,8 +9,17 @@ Example:
 
 
 def is_isogram(sentence: str) -> bool:
-    # TODO: Code của bạn ở đây
-    pass
+    # Convert to lowercase and filter only alphabetic characters
+    letters = [char.lower() for char in sentence if char.isalpha()]
+    
+    # Check if there are any repeated letters
+    seen = set()
+    for letter in letters:
+        if letter in seen:
+            return False
+        seen.add(letter)
+    
+    return True
 
 
 if __name__ == "__main__":

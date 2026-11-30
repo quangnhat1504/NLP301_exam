@@ -10,8 +10,26 @@ Example:
 
 
 def common_words(text: list[str] | str, vocab: list[str] | str) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
+    # Convert inputs to lists of words if they are strings
+    if isinstance(text, str):
+        text_words = text.split()
+    else:
+        text_words = text
+    
+    if isinstance(vocab, str):
+        vocab_words = vocab.split()
+    else:
+        vocab_words = vocab
+    
+    # Convert to sets to get unique words
+    text_set = set(text_words)
+    vocab_set = set(vocab_words)
+    
+    # Find intersection of both sets
+    common = text_set & vocab_set
+    
+    # Return sorted list
+    return sorted(list(common))
 
 
 if __name__ == "__main__":

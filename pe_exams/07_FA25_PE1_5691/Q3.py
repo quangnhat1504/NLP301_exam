@@ -8,9 +8,21 @@ Example:
 """
 
 
+import re
+
 def extract_alnum_with_digit(text: str) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
+    # Split text into words using whitespace and punctuation as delimiters
+    words = re.findall(r'[^\s]+', text)
+    
+    result = []
+    for word in words:
+        # Check if word contains only alphanumeric characters
+        if word.isalnum():
+            # Check if word contains at least one digit
+            if any(char.isdigit() for char in word):
+                result.append(word)
+    
+    return result
 
 
 if __name__ == "__main__":

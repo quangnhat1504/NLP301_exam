@@ -9,8 +9,11 @@ Example:
 
 
 def first_three_words(text: str) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
+    # Split the text into words using whitespace as delimiter
+    words = text.split()
+    
+    # Return the first 3 words, or all words if less than 3
+    return words[:3]
 
 
 if __name__ == "__main__":

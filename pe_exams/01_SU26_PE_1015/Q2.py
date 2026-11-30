@@ -9,11 +9,21 @@ Example:
 
 
 def remove_consecutive_words(text: str) -> str:
-    res = []
-    for w in text.split():
-      if not res or w.lower() != res[-1].lower():
-        res.append(w)
-    return " ".join(res)
+    if not text:
+        return ""
+    
+    words = text.split()
+    if not words:
+        return ""
+    
+    result = [words[0]]
+    
+    for i in range(1, len(words)):
+        if words[i].lower() != words[i-1].lower():
+            result.append(words[i])
+    
+    return " ".join(result)
+
 
 if __name__ == "__main__":
     print(repr(remove_consecutive_words("This this is is a simple simple simple test")))
