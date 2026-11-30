@@ -9,8 +9,10 @@ Example:
 
 
 def sentence_to_word_list(sentence: str) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
+    if not sentence:
+        return []
+    punct = ".,!?\"'"
+    return [cleaned for w in sentence.strip().split() if (cleaned := w.strip(punct))]
 
 
 if __name__ == "__main__":

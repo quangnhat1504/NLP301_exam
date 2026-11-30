@@ -7,8 +7,12 @@ Sample: "Apple Inc. is an American multinational technology company. Its headqua
 
 
 def extract_named_entities(document: str) -> list[tuple[str, str]]:
-    # TODO: Code của bạn ở đây
-    pass
+    import spacy
+    if not document:
+        return []
+    nlp = spacy.load("en_core_web_sm")
+    doc = nlp(document)
+    return [(ent.text, ent.label_) for ent in doc.ents]
 
 
 if __name__ == "__main__":

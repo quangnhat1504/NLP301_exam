@@ -9,8 +9,11 @@ Example:
 
 
 def sort_sentence(sentence: str) -> str:
-    # TODO: Code của bạn ở đây
-    pass
+    import re
+    if not sentence:
+        return ""
+    words = re.findall(r'\b\w+\b', sentence)
+    return " ".join(sorted(words))
 
 
 if __name__ == "__main__":
