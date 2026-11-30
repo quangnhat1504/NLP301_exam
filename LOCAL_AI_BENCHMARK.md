@@ -31,6 +31,8 @@ This branch (`local-ai-solver`) contains the complete local-AI evaluation, Pytho
 | :--- | :---: | :--- | :---: | :---: |
 | **`Qwen3-Coder-30B-A3B-Instruct-IQ4_XS`** | 15.25 GiB | 30.53B MoE (3.3B active) | 65.30 tok/s | **9.11 tok/s** |
 | **`Qwen2.5-Coder-7B-Instruct-Q4_K_M`** | 4.36 GiB | 7.62B Dense Coder | 101.59 tok/s | 4.72 tok/s |
+| **`Cube-Python_v2` (`Qwen2.5-Coder-3B-Instruct Q6_K`)** | 2.43 GiB | 3.09B Dense Coder | 110.34 tok/s | 7.69 tok/s |
+| **`Cube-Python` (`CodeLlama-7B-Python-hf Q6_K`)** | 5.15 GiB | 6.74B Base Python | 20.84 tok/s | 2.31 tok/s |
 | **`Qwen3.5-9B-Q4_K_M`** | 5.28 GiB | 8.95B Hybrid Dense | 34.74 tok/s | 4.02 tok/s |
 | **`DeepSeek-R1-0528-Qwen3-8B-Q4_K_M`** | 4.68 GiB | 8.19B Distilled Reasoning | 28.75 tok/s | 3.94 tok/s |
 
@@ -46,6 +48,8 @@ All models were prompted strictly from each question's `README.md` specification
 | **`Qwen3.5-9B-Q4_K_M`** (`budget=350`) | 45 / 60 (75.0%) | 51 / 60 (85.0%) | 3.89 tok/s | 6,076s | Strong repair on `02` (`10/10`), slower due to thinking overhead |
 | **`DeepSeek-R1-0528-Qwen3-8B-Q4_K_M`** (`budget=450`) | 45 / 60 (75.0%) | 51 / 60 (85.0%) | 4.01 tok/s | 7,228s | **Only model** to pass `04/Q3` (`$usd123` boundary edge case -> `10/10` on `04`) |
 | **`Qwen2.5-Coder-7B-Instruct-Q4_K_M`** | 42 / 60 (70.0%) | 45 / 60 (75.0%) | 4.63 tok/s | 1,552s | Fast baseline, weaker on subtle regex/NLTK tasks (`11`: `4/10`) |
+| **`Cube-Python_v2` (`Qwen2.5-Coder-3B Q6_K`)** | 40 / 60 (66.7%) | 43 / 60 (71.7%) | 7.16 tok/s | 1,513s | From `NguyenDinhHieu/Cube-Python-1.0`; struggles on `02` (`4/10`), `04` (`5/10`) |
+| **`Cube-Python` (`CodeLlama-7B-Python Q6_K`)** | 0 / 10 (Exam `02` only) | — | ~3.3 tok/s | 973s (`02` only) | Base completion model (not Instruct); overflows 768-tok cap per question |
 
 ---
 
