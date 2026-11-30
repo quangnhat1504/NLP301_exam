@@ -9,9 +9,10 @@ Example:
 
 
 def extract_fpt_emails(text: str) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
-
+  import re
+  pattern = r'\b[a-zA-Z0-9._%+-]+@fpt\.edu\.vn\b'
+  fpt_email = re.findall(pattern, text)
+  return fpt_email
 
 if __name__ == "__main__":
     print(extract_fpt_emails("Please contact us at contact@fpt.edu.vn for further information. You can also give feedback at feedback@gmail.com"))

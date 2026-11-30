@@ -9,9 +9,9 @@ Example:
 
 
 def first_three_words(text: str) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
-
+    if not text:
+      return []
+    return text.split()[:3]
 
 if __name__ == "__main__":
     print(first_three_words("She received the news of the discovery with equanimity"))

@@ -7,8 +7,11 @@ Example: 10 occurrences of 'table' and 9 occurrences of 'chair' -> ['chair', 'ta
 
 
 def sort_by_frequency(words: list[str]) -> list[str]:
-    # TODO: Code của bạn ở đây
-    pass
+    from collections import Counter
+    if not words: 
+        return []
+    count_frequency = Counter(words)
+    return sorted(count_frequency, key = lambda x: count_frequency[x])
 
 
 if __name__ == "__main__":

@@ -8,8 +8,11 @@ Expected: (['camellia', 'dahlia'], ['paperwhite'])
 
 
 def filter_flowers(flowers: list[str]) -> tuple[list[str], list[str]]:
-    # TODO: Code của bạn ở đây
-    pass
+    if not flowers: 
+        return ([],[])
+    ending_with_lia = [c for c in flowers if c.endswith("lia")]
+    longer_than_8 = [c for c in flowers if len(c) > 8]
+    return (ending_with_lia, longer_than_8)
 
 
 if __name__ == "__main__":
