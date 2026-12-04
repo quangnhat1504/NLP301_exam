@@ -9,11 +9,11 @@
 
 | Bạn muốn tìm gì (`Ctrl+F`) | Nhảy tới mục |
 | :--- | :--- |
-| `sentence case`, `title case`, `khoảng trắng` | Mục 2 — Nhóm 1.1 |
-| `xóa số`, `digits`, `mask`, `html`, `chỉ giữ chữ` | Mục 2 — Nhóm 1.2 |
+| `sentence case`, `title case`, `lowercase`, `khoảng trắng` | Mục 2 — Nhóm 1.1 |
+| `xóa số`, `digits`, `mask`, `html`, `xóa dấu câu`, `remove_punctuation`, `chỉ giữ chữ` | Mục 2 — Nhóm 1.2 |
 | `lặp liên tiếp`, `consecutive`, `trùng lặp` | Mục 2 — Nhóm 1.3 |
 | `đầu cuối`, `first2_last2`, `nguyên âm`, `quốc tịch` | Mục 2 — Nhóm 1.4 |
-| `lowercase words`, `tần suất`, `frequency`, `hapax`, `term frequency`, `2apple` | Mục 2 — Nhóm 2.1 |
+| `lowercase words`, `vowels`, `consonants`, `tần suất`, `frequency`, `giữ hoa thường`, `hapax`, `term frequency`, `2apple` | Mục 2 — Nhóm 2.1 |
 | `jaccard`, `bigram`, `n-gram`, `độ dài từ`, `avg_word_len` | Mục 2 — Nhóm 2.2 |
 | `email`, `username`, `hashtag`, `$tag`, `alnum`, `biểu thức`, `job title`, `Title Case`, `camelCase`, `url`, `date`, `phone` | Mục 2 — Nhóm 3 |
 | `positive words`, `từ dài`, `stopwords`, `common_words`, `search_sentences`, `prefix`, `longest word`, `shorten` | Mục 2 — Nhóm 4 |
@@ -64,6 +64,15 @@ def normalize_multi_sentences(text: str) -> str:
     # Output : "Hello world. How are you? Fine!"
     return " ".join(parts)
 
+# [VARIANT] Đổi toàn bộ sang chữ thường và xóa khoảng trắng thừa (Đề kỳ trước Q1)
+# Search: lowercase, chu thuong, khoang trang thua
+def normalize_lowercase_spaces(text: str) -> str:
+    # Input  : "   NLP   is   Fun!  "
+    # Bước 1 : Hạ chữ thường toàn bộ rồi .split() để cắt bỏ mọi khoảng trắng thừa
+    # Bước 2 : Nối các từ lại bằng đúng 1 dấu cách
+    # Output : "nlp is fun!"
+    return " ".join(text.lower().split())
+
 # [VARIANT] Title Case từng từ (chữ cái đầu mỗi từ viết hoa)
 # Search: title case, viet hoa chu dau moi tu
 def normalize_title_case(text: str) -> str:
@@ -74,9 +83,20 @@ def normalize_title_case(text: str) -> str:
     return " ".join(w.capitalize() for w in text.split())
 ```
 
-#### 1.2 Xóa / Thay thế chữ số, HTML & ký tự đặc biệt
+#### 1.2 Xóa / Thay thế chữ số, dấu câu, HTML & ký tự đặc biệt
 ```python
 import re
+import string
+
+# [VARIANT - Đề kỳ trước Q1] Xóa toàn bộ dấu câu giữ liền chữ (isn't -> isnt, KHÔNG thay bằng dấu cách!)
+# Search: xoa dau cau, remove_punctuation, punctuation, isnt
+def remove_punctuation(text: str) -> str:
+    # Input  : "Hello! This is a NLP practical exam, isn't it?"
+    # Bước 1 : Tạo bảng dịch xóa thẳng mọi ký tự trong string.punctuation (kể cả dấu ')
+    trans = str.maketrans("", "", string.punctuation)
+    # Bước 2 : Áp dụng .translate(trans) -> "Hello This is a NLP practical exam isnt it"
+    # Output : "Hello This is a NLP practical exam isnt it"
+    return text.translate(trans)
 
 # [GỐC - SP26] Xóa toàn bộ chữ số (kể cả số dính vào chữ như Error404)
 # Search: xoa so, remove digits, system log, timestamps
@@ -252,6 +272,19 @@ def count_lowercase_words(text: str) -> int:
     # Output : 5
     return sum(1 for w in tokens if w.isalpha() and w.islower())
 
+# [VARIANT - Đề kỳ trước Q2] Đếm số nguyên âm (Vowels) và phụ âm (Consonants) trong chuỗi
+# Search: vowels, consonants, nguyen am, phu am, count_vowels_consonants
+def count_vowels_consonants(text: str) -> tuple[int, int]:
+    # Input  : "Machine Learning"
+    # Bước 1 : Chỉ giữ các ký tự chữ cái (bỏ dấu cách, số, dấu câu) & hạ chữ thường -> 15 chữ cái
+    vowels = set("aeiou")
+    letters = [ch.lower() for ch in text if ch.isalpha()]
+    # Bước 2 : Đếm nguyên âm (6), phần còn lại là phụ âm (15 - 6 = 9)
+    v_cnt = sum(1 for ch in letters if ch in vowels)
+    c_cnt = len(letters) - v_cnt
+    # Output : (6, 9)  # Khi in theo đề: print(f"Vowels: {v_cnt}\nConsonants: {c_cnt}")
+    return v_cnt, c_cnt
+
 # [GỐC - FA25/SP26] Đếm tần suất từ (ignore case, bỏ dấu câu), trả dict sắp xếp A-Z
 # Search: tan suat tu, word frequency, dict A-Z
 def count_word_frequency(text: str) -> dict[str, int]:
@@ -261,6 +294,16 @@ def count_word_frequency(text: str) -> dict[str, int]:
     # Bước 2 : Đếm bằng Counter rồi sort key tăng dần A-Z
     # Output : {'fast': 1, 'great': 1, 'is': 2, 'phone': 2, 'this': 2}
     return dict(sorted(Counter(words).items()))
+
+# [VARIANT - Đề kỳ trước Q2] Đếm từ GIỮ NGUYÊN hoa/thường gốc, sắp giảm dần (hòa -> giữ thứ tự xuất hiện)
+# Search: giu nguyen hoa thuong, most_common, occurrences, dem tu giam dan
+def count_words_preserve_case_desc(text: str) -> list[tuple[str, int]]:
+    # Input  : "NLP is fun. NLP helps in text processing. NLP is widely used."
+    # Bước 1 : Tách từ bỏ dấu câu nhưng KHÔNG .lower() -> ['NLP', 'is', 'fun', 'NLP', ...]
+    words = re.findall(r"\b\w+\b", text)
+    # Bước 2 : Counter.most_common() tự xếp giảm dần theo tần suất và giữ thứ tự xuất hiện khi hòa
+    # Output : [('NLP', 3), ('is', 2), ('fun', 1), ('helps', 1), ('in', 1), ('text', 1), ('processing', 1), ('widely', 1), ('used', 1)]
+    return Counter(words).most_common()
 
 # [VARIANT] Tìm các từ xuất hiện ĐÚNG 1 LẦN (hapax legomena), giữ thứ tự xuất hiện
 # Search: xuat hien 1 lan, hapax, unique once
