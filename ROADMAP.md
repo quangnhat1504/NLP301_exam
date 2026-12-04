@@ -34,7 +34,7 @@
 
 ## Ngày 4: Thay thế tác vụ NLP bằng Stdlib & Rà soát
 - [x] Thiết lập & kiểm tra môi trường phòng thi chuẩn **100% Python Standard Library** (Python ≥ 3.8, `re`, `string`, `collections`, `math`, `itertools`, UTF-8; **không** dùng `nltk`/`spacy`/`numpy`/`pandas`/`sklearn` trong bài nộp)
-  - *Lưu ý:* Chạy `python pe_exam_kit/verify_env.py` để xác nhận môi trường sạch và sẵn sàng
+  - *Lưu ý:* Chạy `python pe_exam_kit/check_and_zip.py --folder PE_SUBMISSION_TEMPLATE` để kiểm tra cú pháp, rule stdlib-only và chạy thử mẫu
 - [x] Nắm các mẫu quy đổi tương đương bằng Python stdlib: `re.findall(r"\w+|[^\w\s]+", text)` (tách dấu câu), `Counter(...).most_common()` (thay `FreqDist`), `re` lọc đại từ nhân xưng (loại `his`/`my`), lọc `COMMON_STOPWORDS` bằng `set`
   - *Lưu ý:* Hiểu rõ sự khác biệt giữa tách từ bằng `re` và `.split()` khi dính dấu câu
 - [x] Thực hành 4 bài tổng hợp & cấu trúc nâng cao: tách dấu câu bằng `re`, lọc từ ngắn với `Counter`, trích xuất đại từ nhân xưng bằng `re`, mảng 2 chiều `word_vowels[l][v]`
