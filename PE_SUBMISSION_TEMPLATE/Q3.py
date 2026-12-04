@@ -13,10 +13,8 @@ from collections import Counter
 
 def solve_q3(text: str):
     """Sua ten ham va logic theo dung yeu cau de bai Q3."""
-    if not text:
-        return []
     # TODO: Viet code giai Q3 tai day
-    return re.findall(r"\b\w+\b", text)
+    pass
 
 
 if __name__ == "__main__":

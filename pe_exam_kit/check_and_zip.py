@@ -34,9 +34,9 @@ STDLIB_MODULES = sys.stdlib_module_names
 PERSONAL_ID_PATTERNS = [r"DE200497", r"NhatDQ", r"Dang\s+Quang\s+Nhat"]
 JUNK_FILENAMES = {".DS_Store", "Thumbs.db", "desktop.ini"}
 
-TEMPLATE_BODIES = {
-    "Q1.py": '''"""
-NLP301c Practical Exam - Question 1
+def _build_template(q_num: int) -> str:
+    return f'''"""
+NLP301c Practical Exam - Question {q_num}
 [QUY DINH PHONG THI FPTU DA NANG]
 - KHONG ghi ten hoac MSSV trong ten file / folder / noi dung (tru khi de yeu cau).
 - CHI dung thu vien chuan Python (vd: re, string, math, collections, itertools).
@@ -48,94 +48,19 @@ import string
 from collections import Counter
 
 
-def solve_q1(text: str):
-    """Sua ten ham va logic theo dung yeu cau de bai Q1."""
-    if not text:
-        return ""
-    # TODO: Viet code giai Q1 tai day
-    return re.sub(r"\\s+", " ", text).strip()
+def solve_q{q_num}(text: str):
+    """Sua ten ham va logic theo dung yeu cau de bai Q{q_num}."""
+    # TODO: Viet code giai Q{q_num} tai day
+    pass
 
 
 if __name__ == "__main__":
     sample_input = "Sample input from exam"
-    print(solve_q1(sample_input))
-''',
-    "Q2.py": '''"""
-NLP301c Practical Exam - Question 2
-[QUY DINH PHONG THI FPTU DA NANG]
-- KHONG ghi ten hoac MSSV trong ten file / folder / noi dung (tru khi de yeu cau).
-- CHI dung thu vien chuan Python (vd: re, string, math, collections, itertools).
-- TUYET DOI KHONG import nltk, spacy, numpy, pandas, scikit-learn hay goi pip!
-"""
-
-import re
-import string
-from collections import Counter
+    print(solve_q{q_num}(sample_input))
+'''
 
 
-def solve_q2(text: str):
-    """Sua ten ham va logic theo dung yeu cau de bai Q2."""
-    if not text:
-        return []
-    # TODO: Viet code giai Q2 tai day
-    return text.split()
-
-
-if __name__ == "__main__":
-    sample_input = "Sample input from exam"
-    print(solve_q2(sample_input))
-''',
-    "Q3.py": '''"""
-NLP301c Practical Exam - Question 3
-[QUY DINH PHONG THI FPTU DA NANG]
-- KHONG ghi ten hoac MSSV trong ten file / folder / noi dung (tru khi de yeu cau).
-- CHI dung thu vien chuan Python (vd: re, string, math, collections, itertools).
-- TUYET DOI KHONG import nltk, spacy, numpy, pandas, scikit-learn hay goi pip!
-"""
-
-import re
-import string
-from collections import Counter
-
-
-def solve_q3(text: str):
-    """Sua ten ham va logic theo dung yeu cau de bai Q3."""
-    if not text:
-        return []
-    # TODO: Viet code giai Q3 tai day
-    return re.findall(r"\\b\\w+\\b", text)
-
-
-if __name__ == "__main__":
-    sample_input = "Sample input from exam"
-    print(solve_q3(sample_input))
-''',
-    "Q4.py": '''"""
-NLP301c Practical Exam - Question 4
-[QUY DINH PHONG THI FPTU DA NANG]
-- KHONG ghi ten hoac MSSV trong ten file / folder / noi dung (tru khi de yeu cau).
-- CHI dung thu vien chuan Python (vd: re, string, math, collections, itertools).
-- TUYET DOI KHONG import nltk, spacy, numpy, pandas, scikit-learn hay goi pip!
-"""
-
-import re
-import string
-from collections import Counter
-
-
-def solve_q4(text: str):
-    """Sua ten ham va logic theo dung yeu cau de bai Q4."""
-    if not text:
-        return False
-    # TODO: Viet code giai Q4 tai day
-    return True
-
-
-if __name__ == "__main__":
-    sample_input = "Sample input from exam"
-    print(solve_q4(sample_input))
-''',
-}
+TEMPLATE_BODIES = {f"Q{i}.py": _build_template(i) for i in range(1, 5)}
 
 
 def init_missing_templates(target_dir: Path) -> None:

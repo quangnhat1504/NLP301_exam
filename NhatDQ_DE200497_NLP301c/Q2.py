@@ -13,10 +13,8 @@ from collections import Counter
 
 def solve_q2(text: str):
     """Sua ten ham va logic theo dung yeu cau de bai Q2."""
-    if not text:
-        return []
     # TODO: Viet code giai Q2 tai day
-    return text.split()
+    pass
 
 
 if __name__ == "__main__":

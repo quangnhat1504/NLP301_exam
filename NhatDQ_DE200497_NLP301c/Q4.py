@@ -13,10 +13,8 @@ from collections import Counter
 
 def solve_q4(text: str):
     """Sua ten ham va logic theo dung yeu cau de bai Q4."""
-    if not text:
-        return False
     # TODO: Viet code giai Q4 tai day
-    return True
+    pass
 
 
 if __name__ == "__main__":
