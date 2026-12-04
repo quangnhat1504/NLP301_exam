@@ -1,10 +1,12 @@
 """
-Bo unit test cho pe_exam_kit (nlp_pe_lib + sample_pdf_solutions + check_and_zip).
+Bo unit test cho pe_exam_kit (100% pure Python stdlib: nlp_pe_lib + sample_pdf_solutions + check_and_zip).
 Chay: python pe_exam_kit/test_pe_kit.py
 """
 
 from __future__ import annotations
 
+import ast
+import sys
 import tempfile
 import zipfile
 from pathlib import Path
@@ -15,8 +17,6 @@ import sample_pdf_solutions as pdf_sol
 
 
 def test_lib_core() -> None:
-    lib.configure_offline_nltk_data()
-
     # Nhom 1
     assert lib.normalize_sentence_case("   nATURAL   LANGUAGE  is FUN. ") == "Natural language is fun."
     assert lib.remove_digits("Room 101 floor 2!") == "Room floor !"
@@ -34,6 +34,7 @@ def test_lib_core() -> None:
     }
     assert lib.words_at_least_k_times(["a", "b", "a", "a", "c"], 3) == ["a"]
     assert lib.word_percentage("the", "the cat and the dog") == 40.0
+    assert lib.sort_by_frequency(["b", "a", "b", "c"]) == ["a", "c", "b"]
 
     # Nhom 3
     assert lib.extract_emails("Mail dev@fpt.edu.vn or admin@ai.org") == ["dev@fpt.edu.vn", "admin@ai.org"]
@@ -42,6 +43,9 @@ def test_lib_core() -> None:
     assert lib.extract_alnum_with_digit("a1 #3 item4 hello") == ["a1", "item4"]
     assert lib.extract_job_titles("We are hiring Data Scientist and Junior Developer") == [
         "Data Scientist", "Junior Developer"
+    ]
+    assert lib.extract_titlecase_words("Apple announces new AI System in California.") == [
+        "Apple", "System", "California"
     ]
     assert lib.has_at_least_three_digits("a1b2c3") is True
     assert lib.has_at_least_three_digits("a1b2") is False
@@ -57,6 +61,9 @@ def test_lib_core() -> None:
     assert lib.first_last_chars("xin chao viet nam, chao cac ban") == [
         "xn", "co", "vt", "n,", "co", "cc", "bn"
     ]
+    assert lib.first2_last2_chars("hello world cat code") == ["helo", "wold", "code"]
+    assert lib.double_vowels_with_l("cat") == "calat"
+    assert lib.shorten_text("the cat and the dog", 1) == "cat and dog"
     assert lib.longest_word_per_sentence("AI is transforming industries. NLP is very powerful!") == [
         "transforming", "powerful"
     ]
@@ -72,6 +79,12 @@ def test_lib_core() -> None:
     grid = lib.build_word_vowels(["cat", "dog", "code"])
     assert grid[3][1] == {"cat", "dog"}
     assert grid[4][2] == {"code"}
+
+    # Nhom 6 (100% pure stdlib NLP replacements)
+    assert lib.split_punctuation("can't.") == ["can", "'", "t", "."]
+    assert lib.short_words_by_freq("a a a is is on hello") == ["a", "is", "on"]
+    assert lib.extract_personal_pronouns("John is happy. He told his mom. She was elated") == ["He", "She"]
+    assert lib.remove_common_stopwords("This is a simple NLP test in 2026!") == ["this", "simple", "nlp", "test"]
 
 
 def test_pdf_samples_pure_stdlib() -> None:
@@ -118,6 +131,47 @@ def test_validator_rules_and_zipper() -> None:
         assert ok_id and not errs_id and any("personal name/roll number" in w for w in warns_id)
 
 
+def test_study_and_kit_stdlib_only() -> None:
+    root = check_and_zip.ROOT_DIR
+    local_modules = {
+        "check_and_zip",
+        "nlp_pe_lib",
+        "sample_pdf_solutions",
+        "core_templates",
+    }
+    allowed = sys.stdlib_module_names | local_modules
+    targets = (
+        list((root / "pe_exam_kit").glob("*.py"))
+        + list((root / "PE_SUBMISSION_TEMPLATE").glob("*.py"))
+        + list((root / "NhatDQ_DE200497_NLP301c").glob("*.py"))
+        + [
+            root / "core_templates.py",
+            root / "group1_clean_normalize.py",
+            root / "group2_frequency_similarity.py",
+            root / "group3_regex_extraction.py",
+            root / "group4_filter_dedup_search.py",
+            root / "group5_logic_check.py",
+            root / "group6_stdlib_nlp.py",
+            root / "practice_day1.py",
+            root / "practice_day2.py",
+            root / "practice_day3.py",
+            root / "practice_day4.py",
+            root / "test_samples.py",
+        ]
+    )
+    for fpath in targets:
+        assert fpath.exists(), f"Missing file: {fpath}"
+        tree = ast.parse(fpath.read_text(encoding="utf-8"), filename=str(fpath))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                for alias in node.names:
+                    top = alias.name.split(".")[0]
+                    assert top in allowed, f"{fpath.name} imports non-stdlib module: {alias.name}"
+            elif isinstance(node, ast.ImportFrom) and node.module:
+                top = node.module.split(".")[0]
+                assert top in allowed, f"{fpath.name} imports from non-stdlib module: {node.module}"
+
+
 if __name__ == "__main__":
     test_lib_core()
     print("[PASS] nlp_pe_lib stdlib core tests")
@@ -125,4 +179,6 @@ if __name__ == "__main__":
     print("[PASS] sample_pdf_solutions (pure stdlib) tests")
     test_validator_rules_and_zipper()
     print("[PASS] check_and_zip stdlib-only, anonymity & zip tests")
+    test_study_and_kit_stdlib_only()
+    print("[PASS] All kit, templates, and practice files are 100% pure stdlib!")
     print("\n>>> ALL PE KIT TESTS PASSED! <<<")

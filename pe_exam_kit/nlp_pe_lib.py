@@ -1,63 +1,36 @@
 """
-NLP301c PE - Offline Helper & Snippet Library
-============================================
+NLP301c PE - Pure Python Stdlib Helper & Snippet Library
+=======================================================
 Muc dich:
   1. Dong goi tap trung toan bo ham chuan da kiem chung cho NLP301c PE
-     (Nhom 1 -> Nhom 6 + cac dang de SU23..SU26 + 4 cau mau trong PDF huong dan).
-  2. Ho tro nap tai nguyen NLTK/spaCy offline an toan (tu dong tim local nltk_data).
+     su dung 100% Python Standard Library (0 third-party imports).
+  2. Tuong thich hoan toan voi quy dinh Phong Khao Thi FPTU Da Nang:
+     KHONG import nltk, spacy, numpy, pandas, scikit-learn.
 
 LUU Y QUAN TRONG KHI NOP BAI:
-  - File nop bai (Q1.py, Q2.py, Q3.py, Q4.py) trong thu muc NhatDQ_DE200497_NLP301c/
+  - File nop bai (Q1.py, Q2.py, Q3.py, Q4.py) trong thu muc nop bai
     PHAI TU CHUA CODE DOC LAP (copy ham can thiet vao thang Q*.py),
     KHONG `import nlp_pe_lib` vi server cham bai khong co file nay!
 """
 
 from __future__ import annotations
 
-import os
 import re
+import string
 from collections import Counter
-from pathlib import Path
-from typing import Iterable, List, Optional, Tuple
+from typing import Iterable, List
 
 
-# ==============================================================================
-# 0. OFFLINE RESOURCE LOADER (NLTK + spaCy)
-# ==============================================================================
+COMMON_STOPWORDS = {
+    "a", "an", "and", "are", "as", "at", "be", "by", "for", "from",
+    "has", "he", "in", "is", "it", "its", "of", "on", "that", "the",
+    "to", "was", "were", "will", "with",
+}
 
-_SPACY_NLP = None
-
-
-def configure_offline_nltk_data(extra_dirs: Optional[Iterable[str]] = None) -> List[str]:
-    """Dang ky thu muc nltk_data cuc bo (neu co) de chay offline khong loi."""
-    import nltk
-
-    candidates: List[Path] = []
-    kit_dir = Path(__file__).resolve().parent
-    candidates.append(kit_dir / "nltk_data")
-    candidates.append(kit_dir.parent / "nltk_data")
-    if extra_dirs:
-        candidates.extend(Path(p) for p in extra_dirs)
-
-    appdata = os.environ.get("APPDATA")
-    if appdata:
-        candidates.append(Path(appdata) / "nltk_data")
-
-    for p in candidates:
-        p_str = str(p)
-        if p.exists() and p_str not in nltk.data.path:
-            nltk.data.path.insert(0, p_str)
-    return list(nltk.data.path)
-
-
-def get_spacy_model(model: str = "en_core_web_sm"):
-    """Load spaCy model 1 lan (cache trong memory) de chay nhanh va on dinh."""
-    global _SPACY_NLP
-    if _SPACY_NLP is None:
-        import spacy
-
-        _SPACY_NLP = spacy.load(model)
-    return _SPACY_NLP
+PERSONAL_PRONOUN_PATTERN = re.compile(
+    r"\b(?:I|you|he|she|it|we|they|me|him|us|them)\b",
+    flags=re.IGNORECASE,
+)
 
 
 # ==============================================================================
@@ -182,6 +155,12 @@ def word_percentage(word: str, text: str) -> float:
     return round(words.count(word.lower()) / len(words) * 100, 2)
 
 
+def sort_by_frequency(words: List[str]) -> List[str]:
+    """Sap xep cac tu khong trung theo tan suat tang dan (tie -> A-Z)."""
+    counts = Counter(words)
+    return [w for w, _ in sorted(counts.items(), key=lambda item: (item[1], item[0]))]
+
+
 # ==============================================================================
 # 3. TRICH XUAT PATTERN VOI REGEX
 # ==============================================================================
@@ -211,6 +190,16 @@ def extract_alnum_with_digit(text: str) -> List[str]:
 def extract_job_titles(text: str) -> List[str]:
     """Trich xuat chuc danh Title Case tu 2 tu tro len."""
     return re.findall(r"\b[A-Z][a-z]+(?:\s+[A-Z][a-z]+)+\b", text)
+
+
+def extract_titlecase_words(text: str) -> List[str]:
+    """Trich xuat tu Title Case (chu dau hoa, con lai thuong; loai viet hoa toan bo nhu AI)."""
+    res: List[str] = []
+    for raw in text.split():
+        w = raw.strip(string.punctuation)
+        if w and w.isalpha() and w != w.lower() and w[1:] == w[1:].lower():
+            res.append(w)
+    return res
 
 
 def has_at_least_three_digits(text: str) -> bool:
@@ -254,10 +243,29 @@ def match_prefix(words: List[str], prefix: str) -> List[str]:
     return sorted(matched, key=str.lower)
 
 
-def first_last_chars(text: str, min_len: int = 3) -> List[str]:
+def first_last_chars(text: str | Iterable[str], min_len: int = 3) -> List[str]:
     """Ghep ky tu dau + cuoi cua moi tu (tach theo split) co do dai >= min_len."""
     words = text.split() if isinstance(text, str) else list(text)
     return [w[0] + w[-1] for w in words if len(w) >= min_len]
+
+
+def first2_last2_chars(text: str) -> List[str]:
+    """Ghep 2 ky tu dau + 2 ky tu cuoi cua moi tu co do dai >= 4."""
+    words = re.findall(r"\b\w+\b", text)
+    return [w[:2] + w[-2:] for w in words if len(w) >= 4]
+
+
+def double_vowels_with_l(text: str) -> str:
+    """Nhan doi nguyen am va chen 'l' o giua (vd: a -> ala)."""
+    return re.sub(r"([aeiouAEIOU])", lambda m: m.group(1) + "l" + m.group(1), text)
+
+
+def shorten_text(text: str, n: int) -> str:
+    """Rut gon van ban bang cach bo n tu xuat hien nhieu nhat."""
+    words = re.findall(r"\b\w+\b", text)
+    counts = Counter(w.lower() for w in words)
+    banned = {w for w, _ in counts.most_common(n)}
+    return " ".join(w for w in words if w.lower() not in banned)
 
 
 def longest_word_per_sentence(text: str) -> List[str]:
@@ -339,48 +347,32 @@ def build_word_vowels(words: List[str]) -> List[List[set[str]]]:
 
 
 # ==============================================================================
-# 6. NLTK & SPACY (CHUAN PHONG THI OFFLINE)
+# 6. THAY THE TAC VU NLP BANG 100% PYTHON STDLIB
 # ==============================================================================
 
 
-def split_punctuation_nltk(text: str) -> List[str]:
-    """Tach tu va toan bo dau cau bang WordPunctTokenizer."""
-    from nltk.tokenize import WordPunctTokenizer
-
-    return WordPunctTokenizer().tokenize(text)
+def split_punctuation(text: str) -> List[str]:
+    """Tach tu va dau cau thanh token rieng bang `re` (thay WordPunctTokenizer)."""
+    return re.findall(r"\w+|[^\w\s]+", text)
 
 
-def short_words_freqdist(text: str, max_len: int = 4) -> List[str]:
-    """Loc tu co do dai < max_len va sap xep giam dan tan suat bang NLTK FreqDist."""
-    from nltk import FreqDist
-
+def short_words_by_freq(text: str, max_len: int = 4) -> List[str]:
+    """Loc tu co do dai < max_len va sap xep giam dan tan suat bang Counter."""
     words = re.findall(r"\b\w+\b", text)
     short = [w for w in words if len(w) < max_len]
-    return [w for w, _ in FreqDist(short).most_common()]
+    return [w for w, _ in Counter(short).most_common()]
 
 
-def extract_nouns_spacy(text: str, model: str = "en_core_web_sm") -> List[str]:
-    """Trich xuat tat ca danh tu (NOUN, PROPN) bang spaCy."""
-    nlp = get_spacy_model(model)
-    doc = nlp(text)
-    return [t.text for t in doc if t.pos_ in ("NOUN", "PROPN")]
+def extract_personal_pronouns(text: str) -> List[str]:
+    """Trich xuat dai tu nhan xung bang `re` (loai tu so huu his, my, your...)."""
+    return PERSONAL_PRONOUN_PATTERN.findall(text)
 
 
-def extract_entities_spacy(
-    text: str, model: str = "en_core_web_sm"
-) -> List[Tuple[str, str]]:
-    """Trich xuat Named Entities (ent.text, ent.label_) bang spaCy."""
-    nlp = get_spacy_model(model)
-    doc = nlp(text)
-    return [(ent.text, ent.label_) for ent in doc.ents]
-
-
-def extract_personal_pronouns(text: str, model: str = "en_core_web_sm") -> List[str]:
-    """Trich xuat dai tu nhan xung (PRP: He, She, I, they...; bo qua PRP$/his/my)."""
-    nlp = get_spacy_model(model)
-    doc = nlp(text)
-    return [
-        t.text
-        for t in doc
-        if t.pos_ == "PRON" and t.tag_ == "PRP" and t.morph.get("Poss") != ["Yes"]
-    ]
+def remove_common_stopwords(
+    text: str,
+    stopwords_set: Iterable[str] | None = None,
+) -> List[str]:
+    """Loc bo stopwords tieng Anh bang `re` + `set` (khong can NLTK)."""
+    stop = {s.lower() for s in (stopwords_set or COMMON_STOPWORDS)}
+    words = re.findall(r"\b[a-z]+\b", text.lower())
+    return [w for w in words if w not in stop]

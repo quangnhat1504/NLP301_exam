@@ -2,6 +2,8 @@
 
 Mỗi thư mục bên dưới đại diện cho 1 bộ đề PE hoàn chỉnh với đầy đủ `README.md`, `Q1.py`–`Q4.py`, và script chấm điểm tự động `test_exam.py` (thang 10 điểm chuẩn đề thi thật).
 
+> **Lưu ý quy định mới (FPTU Đà Nẵng):** Các bộ đề gần đây từ **01 đến 07 (FA25 – SU26)** đều **100% Python Standard Library**. Các đề cũ **08, 09, 11 (2023–2024)** còn 3 câu di sản dùng `spaCy` (`08` Q3, `09` Q2, `11` Q4) chỉ giữ lại để đối chiếu lịch sử đề cũ (riêng `11` Q2, Q3 đã quy đổi sang Python stdlib).
+
 ## Danh sách đề (Ưu tiên giải từ mới nhất → cũ nhất)
 
 | STT | Thư mục | Đề gốc | Chủ đề trọng tâm |

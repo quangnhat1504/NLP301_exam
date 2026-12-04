@@ -10,12 +10,11 @@ Example:
 
 def short_words_freqdist(text: str) -> list[str]:
     import re
-    from nltk import FreqDist
+    from collections import Counter
     if not text:
         return []
     short_words = [w for w in re.findall(r'\b[a-zA-Z]+\b', text) if len(w) < 4]
-    fdist = FreqDist(short_words)
-    return [w for w, _ in fdist.most_common()]
+    return [w for w, _ in Counter(short_words).most_common()]
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 
 Kho lưu trữ tài liệu, khung code chuẩn và các hàm mẫu xử lý ngôn ngữ tự nhiên (NLP) phục vụ kỳ thi Practical Exam (PE) môn **NLP301**.
 
-> 📅 **Lộ trình ôn tập 4 ngày:** Xem chi tiết tại [ROADMAP.md](file:///C:/Users/ADMIN/_Project/NLP301_exam/ROADMAP.md) (từ String/Data Structures -> Regex 4 trục -> Logic & Edge Cases -> NLTK/spaCy).
+> 📅 **Lộ trình ôn tập 4 ngày:** Xem chi tiết tại [ROADMAP.md](file:///C:/Users/ADMIN/_Project/NLP301_exam/ROADMAP.md) (từ String/Data Structures -> Regex 4 trục -> Logic & Edge Cases -> Pure-Stdlib NLP & Rà soát).
 
 ---
 
@@ -208,23 +208,20 @@ def is_valid_ipv4(text: str) -> bool:
 
 ---
 
-### Nhóm 6: Phòng thủ NLTK & spaCy (cho đề kiểu SU23 / SP24)
+### Nhóm 6: Thay thế tác vụ NLP bằng 100% Python Standard Library
 
 ```python
-# 6A. Tách toàn bộ dấu câu thành token riêng bằng NLTK (SU23)
-from nltk.tokenize import WordPunctTokenizer
-tokens = WordPunctTokenizer().tokenize(text)
+import re
+from collections import Counter
 
-# 6B. Đếm tần suất & sắp xếp giảm dần bằng NLTK FreqDist (SU23)
-from nltk import FreqDist
-fdist = FreqDist(words)
-top_words = [w for w, _ in fdist.most_common()]  # hoặc fdist.most_common(k)
+# 6A. Tách toàn bộ dấu câu thành token riêng bằng `re` (thay WordPunctTokenizer)
+tokens = re.findall(r'\w+|[^\w\s]+', text)
 
-# 6C. Trích xuất toàn bộ danh từ bằng spaCy (SP24)
-import spacy
-nlp = spacy.load("en_core_web_sm")
-doc = nlp(text)
-nouns = [token.text for token in doc if token.pos_ in ("NOUN", "PROPN")]
+# 6B. Đếm tần suất & sắp xếp giảm dần bằng Counter (thay FreqDist)
+top_words = [w for w, _ in Counter(words).most_common()]  # hoặc .most_common(k)
+
+# 6C. Trích xuất đại từ nhân xưng bằng `re` (loại từ sở hữu his, my, your...)
+pronouns = re.findall(r'\b(?:I|you|he|she|it|we|they|me|him|us|them)\b', text, flags=re.I)
 ```
 
 ---

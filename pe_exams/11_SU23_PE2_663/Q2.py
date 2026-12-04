@@ -9,10 +9,10 @@ Example:
 
 
 def split_punctuation(text: str) -> list[str]:
-    from nltk.tokenize import WordPunctTokenizer
+    import re
     if not text:
         return []
-    return WordPunctTokenizer().tokenize(text)
+    return re.findall(r'\w+|[^\w\s]+', text)
 
 
 if __name__ == "__main__":

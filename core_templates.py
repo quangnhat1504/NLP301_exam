@@ -225,30 +225,41 @@ def is_valid_ipv4(text: str) -> bool:
 
 
 # ==============================================================================
-# NHÓM 6: PHÒNG THỦ NLTK & SPACY (CHO ĐỀ KIỂU SU23 / SP24)
+# NHÓM 6: THAY THẾ TÁC VỤ NLP BẰNG 100% PYTHON STDLIB (KHÔNG NLTK / SPACY)
 # ==============================================================================
 
-# 6A. Tách toàn bộ dấu câu thành token riêng bằng NLTK (SU23)
+COMMON_STOPWORDS = {
+    "a", "an", "and", "are", "as", "at", "be", "by", "for", "from",
+    "has", "he", "in", "is", "it", "its", "of", "on", "that", "the",
+    "to", "was", "were", "will", "with",
+}
+
+
+# 6A. Tách toàn bộ dấu câu thành token riêng bằng `re` (thay WordPunctTokenizer)
 def tokenize_wordpunct(text: str) -> List[str]:
-    """Tách từ và dấu câu thành các token độc lập bằng WordPunctTokenizer."""
-    from nltk.tokenize import WordPunctTokenizer
-    return WordPunctTokenizer().tokenize(text)
+    """Tách từ và dấu câu thành các token độc lập bằng pure Python regex."""
+    return re.findall(r"\w+|[^\w\s]+", text)
 
 
-# 6B. Đếm tần suất & sắp xếp giảm dần bằng NLTK FreqDist (SU23)
+# 6B. Đếm tần suất & sắp xếp giảm dần bằng Counter (thay NLTK FreqDist)
 def get_top_words_freqdist(words: List[str], k: Optional[int] = None) -> List[str]:
     """Tính phân phối tần suất và trả về danh sách từ theo thứ tự giảm dần."""
-    from nltk import FreqDist
-    fdist = FreqDist(words)
-    if k is not None:
-        return [w for w, _ in fdist.most_common(k)]
-    return [w for w, _ in fdist.most_common()]
+    counts = Counter(words)
+    return [w for w, _ in counts.most_common(k)]
 
 
-# 6C. Trích xuất toàn bộ danh từ bằng spaCy (SP24)
-def extract_nouns_spacy(text: str, model: str = "en_core_web_sm") -> List[str]:
-    """Trích xuất tất cả NOUN và PROPN bằng spaCy model POS-tagging."""
-    import spacy
-    nlp = spacy.load(model)
-    doc = nlp(text)
-    return [token.text for token in doc if token.pos_ in ("NOUN", "PROPN")]
+# 6C. Trích xuất đại từ nhân xưng bằng `re` (thay spaCy PRON/PRP — bỏ his, my, your...)
+def extract_personal_pronouns(text: str) -> List[str]:
+    """Trích xuất đại từ nhân xưng (I, you, he, she, it, we, they, me, him, us, them)."""
+    return re.findall(
+        r"\b(?:I|you|he|she|it|we|they|me|him|us|them)\b",
+        text,
+        flags=re.IGNORECASE,
+    )
+
+
+# 6D. Lọc bỏ stopwords tiếng Anh phổ biến bằng `re` + `set` (thay NLTK stopwords)
+def remove_common_stopwords(text: str, stopwords: Optional[Set[str]] = None) -> List[str]:
+    """Tách từ chữ thường và loại bỏ stopwords bằng tập từ chuẩn."""
+    stop_set = {s.lower() for s in (stopwords or COMMON_STOPWORDS)}
+    return [w for w in re.findall(r"\b[a-z]+\b", text.lower()) if w not in stop_set]

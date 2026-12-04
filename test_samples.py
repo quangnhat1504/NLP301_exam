@@ -27,6 +27,10 @@ from core_templates import (
     has_repeated_question,
     is_isogram,
     is_valid_ipv4,
+    tokenize_wordpunct,
+    get_top_words_freqdist,
+    extract_personal_pronouns,
+    remove_common_stopwords,
 )
 
 
@@ -89,6 +93,13 @@ def run_all_tests():
     assert is_valid_ipv4("256.0.0.1") is False
     assert is_valid_ipv4("192.168.1") is False
     print("[PASS] Nhóm 5: Kiểm tra Logic (True / False)")
+
+    # Nhóm 6
+    assert tokenize_wordpunct("can't.") == ["can", "'", "t", "."]
+    assert get_top_words_freqdist(["a", "b", "a", "a", "c"], k=2) == ["a", "b"]
+    assert extract_personal_pronouns("John is happy. He told his mom. She was elated") == ["He", "She"]
+    assert remove_common_stopwords("This is a simple NLP test in 2026!") == ["this", "simple", "nlp", "test"]
+    print("[PASS] Nhóm 6: Thay thế tác vụ NLP bằng 100% Python Stdlib")
 
     print("========================================")
     print("   ALL TESTS PASSED SUCCESSFULLY!       ")

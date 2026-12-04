@@ -32,12 +32,12 @@
 
 ---
 
-## Ngày 4: NLTK/spaCy & Rà soát
-- [x] Thiết lập & kiểm tra môi trường phòng thi cục bộ: `nltk` (collection `book`, `punkt`, `stopwords`) và `spacy` (`en_core_web_sm`)
-  - *Lưu ý:* Chạy thử import và load model để chắc chắn không lỗi thiếu dữ liệu
-- [x] Nắm API cốt lõi: `WordPunctTokenizer`, `FreqDist` (`most_common`), `spacy` Doc & lọc `token.pos_` (`NOUN`, `PROPN`)
-  - *Lưu ý:* Hiểu sự khác biệt giữa tách từ bằng Regex thuần và `WordPunctTokenizer`
-- [x] Thực hành 4 bài thư viện & cấu trúc nâng cao: tách dấu câu NLTK, lọc từ ngắn với `FreqDist`, trích danh từ `spaCy`, mảng 2 chiều `word_vowels[l][v]`
-  - *Lưu ý:* Hoàn thành bài tập phòng thủ cho dạng đề SU23/SP24
+## Ngày 4: Thay thế tác vụ NLP bằng Stdlib & Rà soát
+- [x] Thiết lập & kiểm tra môi trường phòng thi chuẩn **100% Python Standard Library** (Python ≥ 3.8, `re`, `string`, `collections`, `math`, `itertools`, UTF-8; **không** dùng `nltk`/`spacy`/`numpy`/`pandas`/`sklearn` trong bài nộp)
+  - *Lưu ý:* Chạy `python pe_exam_kit/verify_env.py` để xác nhận môi trường sạch và sẵn sàng
+- [x] Nắm các mẫu quy đổi tương đương bằng Python stdlib: `re.findall(r"\w+|[^\w\s]+", text)` (tách dấu câu), `Counter(...).most_common()` (thay `FreqDist`), `re` lọc đại từ nhân xưng (loại `his`/`my`), lọc `COMMON_STOPWORDS` bằng `set`
+  - *Lưu ý:* Hiểu rõ sự khác biệt giữa tách từ bằng `re` và `.split()` khi dính dấu câu
+- [x] Thực hành 4 bài tổng hợp & cấu trúc nâng cao: tách dấu câu bằng `re`, lọc từ ngắn với `Counter`, trích xuất đại từ nhân xưng bằng `re`, mảng 2 chiều `word_vowels[l][v]`
+  - *Lưu ý:* Thành thạo giải 100% bằng thư viện chuẩn mà không phụ thuộc gói bên thứ 3
 - [x] Tổng kết không mở tài liệu: tự vẽ lại Pipeline 4 bước và viết nhanh 1 bài đại diện cho mỗi nhóm dạng bài
   - *Lưu ý:* Đánh dấu những lỗi sai lặp lại để ưu tiên sửa trước khi sang giai đoạn giải đề PE

@@ -14,9 +14,9 @@
 | :--- | :--- |
 | [`PE_RULES_AND_VSCODE_GUIDE.md`](./PE_RULES_AND_VSCODE_GUIDE.md) | Nội quy Phòng Khảo Thí FPTU Đà Nẵng, lưu ý `write logs`, cấm pip packages & ẩn danh |
 | [`PE_CHEATSHEET.md`](./PE_CHEATSHEET.md) | Cheat sheet 100% Python stdlib (kể cả cách thay thế WordPunct/FreqDist/Pronouns bằng `re`/`Counter`) |
-| [`nlp_pe_lib.py`](./nlp_pe_lib.py) | Thư viện tham khảo toàn bộ hàm NLP chuẩn PE |
+| [`nlp_pe_lib.py`](./nlp_pe_lib.py) | Thư viện tham khảo toàn bộ hàm NLP chuẩn PE (**100% Python stdlib**) |
 | [`sample_pdf_solutions.py`](./sample_pdf_solutions.py) | Lời giải & test **100% pure stdlib** cho 4 câu hỏi mẫu trong PDF |
-| [`verify_env.py`](./verify_env.py) | Kiểm tra Python, NLTK `book` + spaCy trên máy |
+| [`verify_env.py`](./verify_env.py) | Kiểm tra Python >= 3.8, các module stdlib, UTF-8 và template ẩn danh |
 | [`check_and_zip.py`](./check_and_zip.py) | Kiểm tra AST chặn thư viện ngoài stdlib, chặn lộ tên/MSSV, chạy thử & đóng gói `.zip` |
 | [`test_pe_kit.py`](./test_pe_kit.py) | Chạy toàn bộ unit test của bộ kit |
 
