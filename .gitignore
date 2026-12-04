@@ -44,3 +44,8 @@ htmlcov/
 # Raw PE exam images & archives (kept locally only)
 NLP301c_PE/
 NLP301c_PE.zip
+
+# Generated PE submission archive & local machine diagnostics
+NhatDQ_DE200497_NLP301c.zip
+pe_exam_kit/startup_backup.json
+pe_exam_kit/SYSTEM_REPORT.md
