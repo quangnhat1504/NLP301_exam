@@ -15,17 +15,19 @@
 | [`PE_RULES_AND_VSCODE_GUIDE.md`](./PE_RULES_AND_VSCODE_GUIDE.md) | Nội quy Phòng Khảo Thí FPTU Đà Nẵng, lưu ý `write logs`, cấm pip packages & ẩn danh |
 | [`PE_CHEATSHEET.md`](./PE_CHEATSHEET.md) | Cheat sheet 100% Python stdlib (kèm `# Search`, `# Input`, `# Bước`, `# Output` & công thức dự phòng) |
 | [`python_cheatsheets/`](./python_cheatsheets/README.md) | Bộ cheat sheet riêng cho `str`, `list`, `tuple`, `set`, `dict`, `Counter`, built-ins & `re` |
-| [`check_and_zip.py`](./check_and_zip.py) | Kiểm tra AST chặn thư viện ngoài stdlib, chặn lộ tên/MSSV, chạy thử & đóng gói `.zip` |
+| [`check_and_zip.py`](./check_and_zip.py) | Tạo file an toàn (`--init`), dọn rác (`--clean`), kiểm tra AST/stdout & đóng gói `.zip` |
 
 ## Lệnh dùng nhanh
 
 ```powershell
-# 1. Reset lại Q1.py..Q4.py về template sạch chuẩn stdlib
-python pe_exam_kit/check_and_zip.py --reset --folder TEN_FOLDER_DE_YEU_CAU
+# 1. Tạo Q1.py..Q4.py còn thiếu (AN TOÀN: không bao giờ ghi đè code đã viết)
+python pe_exam_kit/check_and_zip.py --init --folder TEN_FOLDER_DE_YEU_CAU
 
-# 2. Kiểm tra folder bài làm đúng tên đề yêu cầu (vd: PaperNo_1)
-python pe_exam_kit/check_and_zip.py --folder TEN_FOLDER_DE_YEU_CAU
+# 2. Dọn rác (__pycache__, *.pyc) + kiểm tra lỗi + in output chạy thử Q1..Q4
+python pe_exam_kit/check_and_zip.py --clean --folder TEN_FOLDER_DE_YEU_CAU
 
-# 3. Kiểm tra & đóng gói file .zip sạch
-python pe_exam_kit/check_and_zip.py --folder TEN_FOLDER_DE_YEU_CAU --zip
+# 3. Dọn rác + kiểm tra + đóng gói file .zip sạch chuẩn 1 lớp thư mục
+python pe_exam_kit/check_and_zip.py --clean --folder TEN_FOLDER_DE_YEU_CAU --zip
 ```
+
+*(Nếu thật sự muốn ghi đè về template trắng, `--reset` sẽ hỏi xác nhận `RESET` và tự sao lưu code cũ sang `.backup_*` trước khi ghi đè.)*
