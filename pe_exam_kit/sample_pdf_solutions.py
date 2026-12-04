@@ -1,5 +1,6 @@
 """
-Loi giai & Kiem thu cho 4 cau mau trong tai lieu NLP301c PE INSTRUCTIONS (PDF)
+Loi giai & Kiem thu CHUAN PYTHON STDLIB (0 third-party imports)
+cho 4 cau mau trong tai lieu NLP301c PE INSTRUCTIONS (PDF).
 """
 
 import re
@@ -27,10 +28,6 @@ def match_q1_part2(text: str) -> bool:
 # ------------------------------------------------------------------------------
 # Question 2 (2 marks):
 # Find all words that occur at least three times.
-# Sample input: ["geeks", "for", "geeks", "a", "portal", "to", "learn", "can",
-#                "be", "computer", "science", "zoom", "yup", "fire", "in", "be",
-#                "data", "geeks"]
-# Sample output: The word that occurs most is: geeks
 # ------------------------------------------------------------------------------
 def find_words_at_least_3_times(words: list[str]) -> list[str]:
     counts = Counter(words)
@@ -56,25 +53,22 @@ def concat_first_last(text_or_words) -> list[str]:
 
 # ------------------------------------------------------------------------------
 # Question 4 (3 marks):
-# Extract and print all the pronouns in the text.
+# Extract and print all the pronouns in the text (100% pure stdlib, NO spaCy/NLTK!).
 # Input:  "John is happy finally. He had landed his dream job finally. He told his mom. She was elated"
 # Output:
 #   He
 #   He
 #   She
-# Note: Sample output keeps personal pronouns (PRP: He, He, She) and excludes
-#       possessive determiners/pronouns like "his" (PRP$ / Poss=Yes).
 # ------------------------------------------------------------------------------
-def extract_pronouns(text: str) -> list[str]:
-    import spacy
+PERSONAL_PRONOUN_PATTERN = re.compile(
+    r"\b(?:I|you|he|she|it|we|they|me|him|us|them)\b",
+    flags=re.IGNORECASE,
+)
 
-    nlp = spacy.load("en_core_web_sm")
-    doc = nlp(text)
-    return [
-        t.text
-        for t in doc
-        if t.pos_ == "PRON" and t.tag_ == "PRP" and t.morph.get("Poss") != ["Yes"]
-    ]
+
+def extract_pronouns(text: str) -> list[str]:
+    """Trich xuat dai tu nhan xung bang thu vien chuan `re` (khong can spaCy/NLTK)."""
+    return PERSONAL_PRONOUN_PATTERN.findall(text)
 
 
 if __name__ == "__main__":
@@ -111,4 +105,4 @@ if __name__ == "__main__":
     for p in q4_res:
         print(p)
 
-    print("\nALL SAMPLE PDF TESTS PASSED!")
+    print("\nALL SAMPLE PDF TESTS PASSED (PURE STDLIB)!")

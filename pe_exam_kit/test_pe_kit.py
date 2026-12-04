@@ -73,19 +73,8 @@ def test_lib_core() -> None:
     assert grid[3][1] == {"cat", "dog"}
     assert grid[4][2] == {"code"}
 
-    # Nhom 6 (NLTK + spaCy)
-    assert lib.split_punctuation_nltk("can't.") == ["can", "'", "t", "."]
-    assert lib.short_words_freqdist("a a a is is on hello") == ["a", "is", "on"]
-    assert lib.extract_nouns_spacy("James works at Microsoft.") == ["James", "Microsoft"]
-    assert lib.extract_entities_spacy("Apple Inc. is in California.") == [
-        ("Apple Inc.", "ORG"), ("California", "GPE")
-    ]
-    assert lib.extract_personal_pronouns(
-        "John is happy. He told his mom. She was elated"
-    ) == ["He", "She"]
 
-
-def test_pdf_samples() -> None:
+def test_pdf_samples_pure_stdlib() -> None:
     assert pdf_sol.match_q1_part1("abc123") is True
     assert pdf_sol.match_q1_part1("abc12") is False
     assert pdf_sol.match_q1_part2("a12") is True
@@ -97,28 +86,43 @@ def test_pdf_samples() -> None:
     assert pdf_sol.extract_pronouns("He told his mom. She was elated") == ["He", "She"]
 
 
-def test_validator_and_zipper() -> None:
-    ok, errors, _ = check_and_zip.validate_submission(run_files=True)
+def test_validator_rules_and_zipper() -> None:
+    template_dir = check_and_zip.ROOT_DIR / check_and_zip.DEFAULT_FOLDER_NAME
+    ok, errors, _ = check_and_zip.validate_submission(template_dir, run_files=True)
     assert ok, f"Template folder validation failed: {errors}"
 
     with tempfile.TemporaryDirectory() as tmp:
-        tmp_zip = Path(tmp) / "test.zip"
-        check_and_zip.create_submission_zip(zip_path=tmp_zip)
+        tmp_path = Path(tmp)
+        tmp_zip = tmp_path / "test.zip"
+        check_and_zip.create_submission_zip(template_dir, zip_path=tmp_zip)
         with zipfile.ZipFile(tmp_zip, "r") as zf:
             names = sorted(zf.namelist())
         assert names == [
-            "NhatDQ_DE200497_NLP301c/Q1.py",
-            "NhatDQ_DE200497_NLP301c/Q2.py",
-            "NhatDQ_DE200497_NLP301c/Q3.py",
-            "NhatDQ_DE200497_NLP301c/Q4.py",
+            "PE_SUBMISSION_TEMPLATE/Q1.py",
+            "PE_SUBMISSION_TEMPLATE/Q2.py",
+            "PE_SUBMISSION_TEMPLATE/Q3.py",
+            "PE_SUBMISSION_TEMPLATE/Q4.py",
         ]
+
+        # Ensure 3rd-party imports (like nltk / numpy) are rejected by validator
+        bad_dir = tmp_path / "PaperNo_1"
+        check_and_zip.reset_templates(bad_dir)
+        (bad_dir / "Q1.py").write_text("import nltk\nprint('x')\n", encoding="utf-8")
+        ok_bad, errs_bad, _ = check_and_zip.validate_submission(bad_dir, run_files=False)
+        assert not ok_bad and any("non-stdlib" in e for e in errs_bad)
+
+        # Ensure personal ID in folder name triggers warning reminder (allowed when exam requests it)
+        id_dir = tmp_path / "NhatDQ_DE200497_NLP301c"
+        check_and_zip.reset_templates(id_dir)
+        ok_id, errs_id, warns_id = check_and_zip.validate_submission(id_dir, run_files=False)
+        assert ok_id and not errs_id and any("personal name/roll number" in w for w in warns_id)
 
 
 if __name__ == "__main__":
     test_lib_core()
-    print("[PASS] nlp_pe_lib core + NLTK/spaCy tests")
-    test_pdf_samples()
-    print("[PASS] sample_pdf_solutions tests")
-    test_validator_and_zipper()
-    print("[PASS] check_and_zip validator & archive structure tests")
+    print("[PASS] nlp_pe_lib stdlib core tests")
+    test_pdf_samples_pure_stdlib()
+    print("[PASS] sample_pdf_solutions (pure stdlib) tests")
+    test_validator_rules_and_zipper()
+    print("[PASS] check_and_zip stdlib-only, anonymity & zip tests")
     print("\n>>> ALL PE KIT TESTS PASSED! <<<")

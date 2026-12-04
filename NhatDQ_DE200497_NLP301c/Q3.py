@@ -1,22 +1,18 @@
 """
 NLP301c Practical Exam - Question 3
-Student : Dang Quang Nhat
-Roll No : DE200497
-Folder  : NhatDQ_DE200497_NLP301c
-
-[CHECKLIST PHONG THI]
-1. Q3 thuong la: Regex pattern, loc tu/cau (stopwords, prefix, search), hoac NLTK/spaCy.
-2. Luu y: re.findall tra ve group (...) neu co capture group -> dung (?:...) neu gom nhom!
-3. Giu thu tu + khu trung lap: list(dict.fromkeys(items))
-4. Nho Ctrl+S va chay thu `python Q3.py` truoc khi dong goi nop bai.
+[QUY DINH PHONG THI FPTU DA NANG]
+- KHONG ghi ten hoac MSSV trong ten file / folder / noi dung (tru khi de yeu cau).
+- CHI dung thu vien chuan Python (vd: re, string, math, collections, itertools).
+- TUYET DOI KHONG import nltk, spacy, numpy, pandas, scikit-learn hay goi pip!
 """
 
 import re
+import string
 from collections import Counter
 
 
 def solve_q3(text: str):
-    """Sua ten ham va kieu tra ve theo dung yeu cau de bai Q3."""
+    """Sua ten ham va logic theo dung yeu cau de bai Q3."""
     if not text:
         return []
     # TODO: Viet code giai Q3 tai day
@@ -25,5 +21,4 @@ def solve_q3(text: str):
 
 if __name__ == "__main__":
     sample_input = "Sample input from exam"
-    result = solve_q3(sample_input)
-    print(result)
+    print(solve_q3(sample_input))

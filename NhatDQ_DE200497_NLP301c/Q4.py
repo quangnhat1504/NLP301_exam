@@ -1,22 +1,18 @@
 """
 NLP301c Practical Exam - Question 4
-Student : Dang Quang Nhat
-Roll No : DE200497
-Folder  : NhatDQ_DE200497_NLP301c
-
-[CHECKLIST PHONG THI]
-1. Q4 thuong la: Logic True/False (IPv4, Isogram, Repeated question), 2D array, hoac spaCy/NLTK.
-2. Neu dung mang 2 chieu set: [[set() for _ in range(cols)] for _ in range(rows)]
-3. Neu dung spaCy: nlp = spacy.load("en_core_web_sm") (KHONG goi spacy download trong code nop).
-4. Nho Ctrl+S va chay thu `python Q4.py` truoc khi dong goi nop bai.
+[QUY DINH PHONG THI FPTU DA NANG]
+- KHONG ghi ten hoac MSSV trong ten file / folder / noi dung (tru khi de yeu cau).
+- CHI dung thu vien chuan Python (vd: re, string, math, collections, itertools).
+- TUYET DOI KHONG import nltk, spacy, numpy, pandas, scikit-learn hay goi pip!
 """
 
 import re
+import string
 from collections import Counter
 
 
 def solve_q4(text: str):
-    """Sua ten ham va kieu tra ve theo dung yeu cau de bai Q4."""
+    """Sua ten ham va logic theo dung yeu cau de bai Q4."""
     if not text:
         return False
     # TODO: Viet code giai Q4 tai day
@@ -25,5 +21,4 @@ def solve_q4(text: str):
 
 if __name__ == "__main__":
     sample_input = "Sample input from exam"
-    result = solve_q4(sample_input)
-    print(result)
+    print(solve_q4(sample_input))
